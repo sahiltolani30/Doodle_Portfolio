@@ -1678,8 +1678,11 @@ footer a {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: 50% 78%;
-  /* Blend the video's peach into the page peach; no visible rectangle. */
-  mix-blend-mode: multiply;
+  /* Video background recolored to exactly --peach (#fae3e2); no blend,
+     no rectangle edge — one seamless color across the whole hero.
+     Top feather masks any compression-noise line at the seam. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28px);
+  mask-image: linear-gradient(to bottom, transparent, #000 28px);
   display: block;
 }
 
