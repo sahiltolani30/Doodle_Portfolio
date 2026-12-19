@@ -1673,11 +1673,13 @@ footer a {
 .ghero-video {
   position: relative;
   z-index: 3;
-  width: min(1180px, 96vw);
+  width: 100vw;
+  height: min(54svh, 620px);
   margin: auto auto 0;
-  aspect-ratio: 16 / 9;
   object-fit: cover;
-  object-position: 50% 78%;
+  /* Crop the empty peach above the heads so characters read large
+     like the reference; bottom anchor keeps both cats fully visible. */
+  object-position: 50% 100%;
   /* Video background recolored to exactly --peach (#fae3e2); no blend,
      no rectangle edge — one seamless color across the whole hero.
      Top feather masks any compression-noise line at the seam. */
@@ -1711,6 +1713,9 @@ footer a {
   }
   .ghero-video {
     width: 100vw;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
   }
 }
 @media (prefers-reduced-motion: reduce) {
