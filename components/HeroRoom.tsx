@@ -1,6 +1,8 @@
 "use client";
 
+import NextImage from "next/image";
 import { useEffect, useRef, useState } from "react";
+import DoodleOpening from "@/components/DoodleOpening";
 
 const TOTAL = 121;
 const STATIONS = [
@@ -209,6 +211,14 @@ export default function HeroRoom() {
         setTarget(((e.clientX - r.left) / r.width) * (TOTAL - 1));
       }}
     >
+      <NextImage
+        className="hero-poster"
+        src="/frames/frame_061.webp"
+        alt=""
+        fill
+        priority
+        sizes="(max-width: 760px) 100vw, 63vw"
+      />
       <canvas
         id="room"
         ref={roomRef}
@@ -234,6 +244,7 @@ export default function HeroRoom() {
         <b>{station.name}</b>
         <span>{station.text}</span>
       </div>
+      <DoodleOpening />
       <div className="look">
         <label htmlFor="look-range">Look around</label>
         <input

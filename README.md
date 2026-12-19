@@ -49,3 +49,8 @@ for canvas scrubbing with immutable cache headers.
   Contact links to GitHub only until real email/WhatsApp are added.
 - 2026-12-19: Migrated to Next.js on muse/nextjs-rebuild, preserving the
   Taste rebuild design, copy and interactions.
+- 2026-12-19: Doodle opening on muse/final: on first load a
+  pencil sketch of the studio draws itself on paper (~2s, skippable,
+  once per session, off with reduced motion), then fades into the hero
+  frame. To preview again, clear sessionStorage or open a new tab
+  session / private window.

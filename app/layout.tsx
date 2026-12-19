@@ -70,6 +70,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${anybody.variable} ${familjen.variable} ${caveat.variable}`}
     >
       <body>
+        {/* Decide before first paint whether the doodle intro may run,
+            so returning / reduced-motion visitors never see it flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(sessionStorage.getItem('doodle-opening-seen')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.intro='skip'}catch(e){}",
+          }}
+        />
         <a className="skip-link" href="#main">
           Skip to content
         </a>

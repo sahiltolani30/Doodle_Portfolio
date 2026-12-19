@@ -580,3 +580,78 @@ figure {
   accent-color: var(--lamp);
   min-height: 2.75rem;
 }
+
+/* ---------- Doodle opening: sketch draws, then becomes the room ---------- */
+.work .hero-poster {
+  object-fit: cover;
+}
+.doodle-opening {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: var(--paper);
+  cursor: pointer;
+  transition: opacity 520ms ease;
+}
+.doodle-opening.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+html[data-intro="skip"] .doodle-opening {
+  display: none;
+}
+.doodle-opening svg {
+  width: 100%;
+  height: 100%;
+}
+.doodle-opening .draw path,
+.doodle-opening .draw circle {
+  stroke: var(--ink);
+  stroke-width: 6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: doodle-draw 620ms ease-out forwards;
+  animation-delay: var(--d, 0ms);
+}
+.doodle-opening .draw.accent path,
+.doodle-opening .draw.accent circle {
+  stroke: var(--pencil);
+}
+@keyframes doodle-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.doodle-opening-note {
+  position: absolute;
+  left: 1.4rem;
+  top: 1.1rem;
+  margin: 0;
+  transform: rotate(-4deg);
+  font-size: 1.9rem;
+  opacity: 0;
+  animation: doodle-note-in 500ms ease 350ms forwards;
+}
+@keyframes doodle-note-in {
+  to {
+    opacity: 1;
+  }
+}
+.doodle-skip {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.1rem;
+  min-height: 2.75rem;
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .doodle-opening {
+    display: none;
+  }
+}
