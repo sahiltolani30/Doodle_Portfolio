@@ -4,24 +4,24 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const STEPS = [
   {
-    title: "A visitor writes in",
-    body: "Someone fills the form on your page, or taps the WhatsApp button. That message is the start — nothing sits unread in an inbox.",
+    title: "A new lead arrives",
+    body: "Someone fills the form on your page, or taps the WhatsApp button. That message starts the system — nothing sits unread in an inbox.",
     note: "9:41 pm, you're asleep",
   },
   {
-    title: "They get a reply at once",
-    body: "The system answers in seconds, in your words: thanks, what happens next, and one useful question back.",
+    title: "WhatsApp reply, in seconds",
+    body: "They get an answer at once, in your words: thanks, what happens next, and one useful question back.",
     note: "no waiting till morning",
   },
   {
-    title: "Follow-up, without chasing",
-    body: "If they go quiet, a polite WhatsApp or email reminder goes out on its own. You only step in when they reply.",
-    note: "the system remembers",
+    title: "Saved in a sheet",
+    body: "Name, number and what they asked for land in a sheet you can read at a glance. No copying between apps.",
+    note: "nothing gets lost",
   },
   {
-    title: "A call lands in your diary",
-    body: "They pick a time from your calendar. You get the booking, the notes from the chat, and a reminder before it starts.",
-    note: "you just show up",
+    title: "Follow-up, then a booked call",
+    body: "If they go quiet, a polite reminder goes out on its own. When they are ready, they pick a time — you just show up.",
+    note: "the system remembers",
   },
 ] as const;
 

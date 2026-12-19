@@ -2,184 +2,247 @@ import Image from "next/image";
 import AutomationDemo from "@/components/AutomationDemo";
 import Compare from "@/components/Compare";
 import DoodleWall from "@/components/DoodleWall";
+import FilmPosters from "@/components/FilmPosters";
 import HeroRoom from "@/components/HeroRoom";
-import Stills from "@/components/Stills";
+import Reveal from "@/components/Reveal";
 import WorkIndex from "@/components/WorkIndex";
 
 export default function Home() {
   return (
     <>
-      {/* 1 · Opening */}
-      <header className="ts-feature" id="top">
+      {/* Opening shot: paper doodle → low-poly room → cinematic room */}
+      <header className="hero-shell" id="top">
         <nav className="menu" aria-label="Main">
           <a rel="home" href="#top">
             Sahil
           </a>
           <a href="#work">Work</a>
-          <a href="#stations">What I make</a>
+          <a href="#films">AI Films</a>
           <a href="#automation">Automation</a>
-          <a href="#process">Process</a>
+          <a href="#process">How I Work</a>
+          <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
-        <p className="context">
-          I design <strong>websites</strong>, direct <strong>AI films</strong> and build{" "}
-          <strong>automations</strong>. Every project starts as a doodle. This one became
-          a room.
-        </p>
-        <div className="action">
-          <a className="ts-button" href="#contact">
-            Start a project
-          </a>
-        </div>
-        <h1 className="title">SAHIL</h1>
         <HeroRoom />
       </header>
 
-      <main className="ts-flow" id="main">
-        {/* 2 · Work index */}
-        <section className="piece-2" id="work" aria-labelledby="work-heading">
-          <h2 id="work-heading">Work, by name.</h2>
-          <p className="lead work-lead">
-            One real piece so far: this page. The rest are labelled samples, waiting for
-            real projects — no invented clients, no borrowed logos. Move across a title to
-            see its picture.
-          </p>
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[0, 1].map((copy) => (
+            <span key={copy}>
+              Websites <i>✎</i> AI Films <i>✎</i> Automations <i>✎</i> Drawn to Life{" "}
+              <i>✎</i>{" "}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <main id="main">
+        {/* My Work */}
+        <section className="scene" id="work" aria-labelledby="work-heading">
+          <Reveal>
+            <p className="scene-mark hand">scene two — the work</p>
+            <h2 id="work-heading">
+              My Work<span className="amber-dot">.</span>
+            </h2>
+            <p className="lead">
+              One real piece so far: this page, which started as the doodle you just
+              watched. The rest are labelled samples waiting for real projects — no
+              invented clients, no borrowed logos. Move across a name to see its picture.
+            </p>
+          </Reveal>
           <WorkIndex />
         </section>
 
-        {/* 3 · Moment / decision */}
-        <section className="piece-3" aria-label="The decision behind the shot">
-          <figure className="work3">
-            <Image
-              src="/frames/frame_121.webp"
-              width={1600}
-              height={900}
-              sizes="(max-width: 760px) 100vw, 66vw"
-              alt="Looking right from the chair: a film camera on a tripod and a glowing network of automation nodes beside a bookshelf."
-            />
-          </figure>
-          <p className="lead">
-            One decision holds the whole page together:{" "}
-            <strong>only the camera moves.</strong> The room stays frozen like a
-            photograph, so the picture never melts, flickers or drifts while you scrub
-            back and forth.{" "}
-            <span className="hand" style={{ fontSize: "1.5rem" }}>
-              that was the hard part
-            </span>
-          </p>
+        {/* AI Films */}
+        <section className="scene scene-films" id="films" aria-labelledby="films-heading">
+          <Reveal>
+            <p className="scene-mark hand">posters on the studio wall</p>
+            <h2 id="films-heading">
+              AI Films<span className="amber-dot">.</span>
+            </h2>
+            <p className="lead">
+              Short films directed before they are generated. The camera is rehearsed in
+              3D first, so the AI follows a shot instead of inventing one. Open a poster
+              to see the still.
+            </p>
+          </Reveal>
+          <FilmPosters />
         </section>
 
-        {/* 4 · What I make */}
-        <section className="piece-4" id="stations" aria-labelledby="stations-heading">
-          <h2 id="stations-heading">Three stations, one desk.</h2>
-          <ul className="records">
-            <li>
-              <h3>Websites</h3>
-              <p>
-                Pages like this one: a clear offer in the first screen, one memorable
-                picture, and a next step a visitor can actually find. Built as plain, fast
-                code.
-              </p>
-            </li>
-            <li>
-              <h3>AI films</h3>
-              <p>
-                Short films directed before they are generated. The camera is rehearsed in
-                3D first, so the AI follows a shot instead of inventing one.
-              </p>
-            </li>
-            <li>
-              <h3>Automations</h3>
-              <p>
-                The follow-up work behind the page: new enquiries answered, reminders
-                sent, and routine steps handed to a system instead of a person.
-              </p>
-            </li>
-          </ul>
-        </section>
-
-        {/* 4b · Automation demo */}
-        <section
-          className="piece-auto"
-          id="automation"
-          aria-labelledby="automation-heading"
-        >
-          <h2 id="automation-heading">Watch an enquiry look after itself.</h2>
-          <p className="lead auto-lead">
-            This is the third station, drawn the way it starts: boxes and arrows on paper.
-            Press play and the sketch lights up, one step at a time — the same path a real
-            enquiry would take through a system I build for you.
-          </p>
+        {/* Automation */}
+        <section className="scene" id="automation" aria-labelledby="automation-heading">
+          <Reveal>
+            <p className="scene-mark hand">the part that runs itself</p>
+            <h2 id="automation-heading">
+              Automation<span className="amber-dot">.</span>
+            </h2>
+            <p className="lead">
+              A demo, drawn the way it starts: boxes and arrows. A new lead arrives, gets
+              a WhatsApp reply, is saved in a sheet, and is followed up until a call is
+              booked. Press play and watch the sketch light up.
+            </p>
+          </Reveal>
           <AutomationDemo />
         </section>
 
-        {/* 5 · Process: sketch to room */}
-        <section className="piece-5" id="process" aria-labelledby="process-heading">
-          <h2 id="process-heading">From a doodle to a room.</h2>
-          <p className="lead">
-            Drag the slider. On one side, the rough sketch of the studio. On the other,
-            the finished frame. In between: a low-poly Blender rehearsal for the camera,
-            then AI for the light and detail. The drawing never leaves the page — try the
-            draw button at the top.
-          </p>
-          <Compare />
+        {/* How I Work */}
+        <section
+          className="scene scene-process"
+          id="process"
+          aria-labelledby="process-heading"
+        >
+          <Reveal>
+            <p className="scene-mark hand">same drawing, three lives</p>
+            <h2 id="process-heading">
+              How I Work<span className="amber-dot">.</span>
+            </h2>
+            <p className="lead">
+              Every project starts as a doodle. Then it becomes a scene I can rehearse — a
+              website wireframe, a Blender blockout, a flowchart — and only then the
+              finished thing. One decision holds it together:{" "}
+              <strong>only the camera moves.</strong>
+            </p>
+          </Reveal>
+
+          <div className="triptych">
+            <figure className="trip trip-doodle">
+              <div className="trip-paper" aria-hidden="true">
+                <svg
+                  viewBox="0 0 800 500"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M60 70 L740 55 L750 440 L50 455 Z" />
+                  <path d="M130 150 h230 v170 h-230 Z M390 145 h220 v175 h-220 Z" />
+                  <path d="M90 375 h620 M620 375 q-5 -95 55 -140 M655 215 l60 38 -75 22 Z" />
+                  <path d="M340 490 v-120 q0 -24 28 -25 h120 q28 1 28 25 v120" />
+                  <circle cx={665} cy={150} r={20} />
+                  <circle cx={720} cy={105} r={15} />
+                  <path d="M665 150 L720 105" />
+                </svg>
+              </div>
+              <figcaption>
+                <span className="hand">1 — the doodle</span>
+                Pencil first. What is the shot, what does the visitor read, what happens
+                next?
+              </figcaption>
+            </figure>
+            <figure className="trip">
+              <Image
+                src="/studio/blockout-wide.jpg"
+                width={768}
+                height={432}
+                sizes="(max-width: 760px) 100vw, 31vw"
+                alt="The studio as a low-poly Blender blockout: flat colours, simple shapes, camera rehearsed before any AI generation."
+              />
+              <figcaption>
+                <span className="hand">2 — the rehearsal</span>A low-poly Blender room.
+                Camera, timing and geography locked before a single AI frame exists.
+              </figcaption>
+            </figure>
+            <figure className="trip">
+              <Image
+                src="/frames/frame_061.webp"
+                width={1600}
+                height={900}
+                sizes="(max-width: 760px) 100vw, 31vw"
+                alt="The finished cinematic studio at night, seen from the chair."
+              />
+              <figcaption>
+                <span className="hand">3 — the film</span>
+                AI for light and detail, following the rehearsal. The drawing never leaves
+                the page.
+              </figcaption>
+            </figure>
+          </div>
+
+          <Reveal className="compare-block">
+            <p className="lead">
+              Drag the slider: sketch on one side, finished frame on the other.
+            </p>
+            <Compare />
+          </Reveal>
         </section>
 
-        {/* 6 · Film stills */}
-        <section className="piece-6" id="film" aria-label="Film stills">
-          <Stills />
-        </section>
-
-        {/* 7 · Role and credits */}
-        <section className="piece-7" aria-labelledby="credits-heading">
-          <h2 id="credits-heading">I direct. Tools render.</h2>
-          <div className="lead">
-            <p>
-              My part is the decisions: what the shot is, where the camera sits, what the
-              visitor reads first, and what happens after they write to you. The tools
-              only execute those decisions.
-            </p>
-            <p className="credits">
-              Sketch and direction — Sahil
-              <br />
-              Camera rehearsal — Blender
-              <br />
-              Room finish — AI video
-              <br />
-              Page, drawing layer and automation — code
-            </p>
+        {/* About */}
+        <section className="scene" id="about" aria-labelledby="about-heading">
+          <div className="about-grid">
+            <Reveal>
+              <p className="scene-mark hand">the person in the chair</p>
+              <h2 id="about-heading">
+                I direct.
+                <br />
+                Tools render<span className="amber-dot">.</span>
+              </h2>
+              <p className="lead">
+                I&apos;m Sahil. I design websites, direct AI films and build the
+                automations that follow up after them. My part is the decisions: what the
+                shot is, where the camera sits, what a visitor reads first, and what
+                happens after they write to you.
+              </p>
+              <ul className="tool-list" aria-label="What I work with">
+                <li>Web design</li>
+                <li>AI film direction</li>
+                <li>Blender camera rehearsal</li>
+                <li>Automation systems</li>
+                <li>Next.js</li>
+              </ul>
+            </Reveal>
+            <figure className="about-photo">
+              <div className="about-paper" aria-hidden="true">
+                <svg viewBox="0 0 400 500" fill="none" strokeLinecap="round">
+                  <circle cx={200} cy={165} r={72} />
+                  <path d="M70 470 q10 -150 130 -155 q120 5 130 155" />
+                  <path d="M150 150 q50 -42 100 0" />
+                </svg>
+                <p className="hand">photo goes here</p>
+              </div>
+              <figcaption>
+                A real photo of Sahil belongs in this frame — it is being added, not faked
+                with a stock face.
+              </figcaption>
+            </figure>
           </div>
         </section>
 
-        {/* 8 · Contact */}
-        <section className="piece-8" id="contact" aria-label="Contact">
-          <figure className="work8">
-            <Image
-              src="/frames/frame_001.webp"
-              width={1600}
-              height={900}
-              sizes="(max-width: 760px) 100vw, 33vw"
-              alt="The left side of the studio: plant, window with city lights, and the two monitors."
-            />
-          </figure>
-          <p className="lead">
-            Start with a rough sketch of what you need — a page, a film, or the follow-up
-            work behind them. I will reply with the first drawing of how it could look.
-            Direct contact details are being added; for now, GitHub is the fastest way to
-            reach me.
-          </p>
-          <div className="action8">
-            <a className="ts-button" href="https://github.com/sahiltolani30">
-              Message me on GitHub
-            </a>
-          </div>
+        {/* Contact */}
+        <section
+          className="scene scene-contact"
+          id="contact"
+          aria-labelledby="contact-heading"
+        >
+          <Reveal>
+            <p className="scene-mark hand">final scene — yours</p>
+            <h2 id="contact-heading" className="contact-title">
+              Your project is
+              <br />
+              the next scene<span className="amber-dot">.</span>
+            </h2>
+            <p className="lead">
+              Start with a rough sketch of what you need — a page, a film, or the
+              follow-up work behind them. Direct WhatsApp and email buttons are being
+              added with Sahil&apos;s real details; until then, GitHub is the fastest way
+              to reach him. Or leave a doodle below.
+            </p>
+            <div className="hero-actions">
+              <a className="btn btn-amber" href="https://github.com/sahiltolani30">
+                Message me on GitHub
+              </a>
+              <a className="btn btn-ghost" href="#top">
+                Back to the chair
+              </a>
+            </div>
+          </Reveal>
           <DoodleWall />
         </section>
       </main>
 
       <footer>
         <span>© Sahil — drawn, filmed and automated by hand.</span>
-        <a href="#top">Back to the chair</a>
+        <span className="hand footer-note">first, a doodle</span>
+        <a href="#top">Back to the top</a>
       </footer>
     </>
   );

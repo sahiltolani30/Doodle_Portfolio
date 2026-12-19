@@ -1,8 +1,13 @@
 # Sahil Portfolio — Drawn to Life
 
 Cinematic portfolio for Sahil: web design, AI video, automations.
-Hero: chair-POV AI room; mouse left-right turns the head across
-web / AI-film / automation stations. Doodle notes + visitor draw mode.
+Opening shot, full screen, no cut: a pencil doodle of the studio draws
+itself on cream paper, becomes the Blender low-poly room, then dissolves
+into the cinematic night room. Mouse left-right turns the head across
+WEB DESIGN / AI VIDEO / AUTOMATION stations, with director's-mark doodles
+over the scene and a draw-on-the-hero layer. Below: dark full-bleed
+scenes — work index, AI film posters, automation demo, how-I-work
+triptych (doodle → Blender → final), about, contact + doodle wall.
 
 ## Run locally
 
@@ -22,11 +27,12 @@ config needed) or any Node host running the two commands above.
 ## Stack
 
 Next.js (App Router) + TypeScript strict. Server components by default;
-client components only for the hero scrub, draw layer, comparison slider
-and stills strip. Modern CSS with custom properties (no Tailwind: the
-Taste Skill layout is bespoke grid work, utility classes would fight it).
-Fonts via next/font, images via next/image, hero frames in public/frames
-for canvas scrubbing with immutable cache headers.
+client components only where the page moves: hero scrub/intro, work
+preview, film posters, automation demo, comparison slider, doodle wall,
+scroll reveals. Modern CSS with custom properties (no Tailwind: the
+layout is bespoke, utility classes would fight it). Fonts via next/font,
+images via next/image, hero frames in public/frames for canvas scrubbing
+with immutable cache headers, Blender stills in public/studio.
 
 ## Workflow (Muse + Agy + Sahil)
 
@@ -62,3 +68,13 @@ for canvas scrubbing with immutable cache headers.
   returns accepted-for-moderation with persisted:false — ready to connect
   to storage + notification automation at launch, at which point the form
   gains a POST and the message changes.
+- 2026-12-19: Cinematic redesign on muse/final, replacing the cream
+  editorial layout Sahil rejected as dated. Full-screen opening
+  (paper doodle → low-poly room → night room, skippable, once per
+  session, off with reduced motion), huge SAHIL over the room with
+  View Work / Start a Project, station labels + director's marks,
+  marquee, then dark scenes: My Work, AI Films posters with lightbox,
+  Automation demo (lead → WhatsApp reply → sheet → booked call),
+  How I Work triptych + sketch slider, About with honest photo
+  placeholder, "Your project is the next scene." contact + doodle wall.
+  Samples stay labelled; no invented clients, contact details or reels.
