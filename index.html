@@ -1,133 +1,1131 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SAHIL — Web, AI Film, Automation</title>
-<meta name="description" content="Sahil builds websites, AI films and automations that turn attention into clients.">
+<title>SAHIL STUDIO — AI Videos, Web Development, AI Mockups & Automation</title>
+<meta name="description" content="Creative tech studio by Sahil: AI video series, business ads & UGC, modern web development, AI mockups, and business automations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Caveat:wght@600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#f3ead8;--amber:#ffb454;--teal:#0b2229}
-*{margin:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:#06161b;color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden}
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#06161b}
-#room{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,14,18,.62),transparent 34%,transparent 62%,rgba(3,14,18,.72));pointer-events:none}
-.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,54px);font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;z-index:5}
-.rec{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4545;margin-right:8px;animation:blink 1.6s infinite}
-@keyframes blink{50%{opacity:.25}}
-.headline{position:absolute;top:11svh;left:0;right:0;text-align:center;z-index:4;pointer-events:none;padding:0 16px}
-.headline h1{font-size:clamp(64px,13vw,190px);line-height:.9;font-weight:900;letter-spacing:.02em;text-shadow:0 8px 44px rgba(0,0,0,.55)}
-.headline p{margin-top:14px;font-size:clamp(15px,2vw,21px);font-weight:500;color:#ffe9c4;text-shadow:0 2px 18px #000}
-.doodle{position:absolute;z-index:4;font-family:Caveat,cursive;color:#ffe2ae;text-shadow:0 2px 12px #000;pointer-events:none;transition:opacity .35s}
-.doodle .arrow{display:block;font-size:34px;line-height:.7;transform:rotate(18deg)}
-#note-web{left:6vw;bottom:24svh;font-size:30px;transform:rotate(-5deg)}
-#note-film{right:7vw;bottom:30svh;font-size:30px;transform:rotate(4deg);text-align:right}
-#note-auto{right:12vw;top:30svh;font-size:28px;transform:rotate(-3deg)}
-#hint{left:50%;bottom:15svh;transform:translateX(-50%) rotate(-2deg);font-size:29px;white-space:nowrap}
-.station{position:absolute;left:50%;bottom:7.5svh;transform:translateX(-50%);z-index:5;text-align:center;pointer-events:none}
-.station b{display:block;font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
-.station span{font-size:15px;color:#fff3df;text-shadow:0 2px 14px #000}
-.cta{position:absolute;right:clamp(18px,4vw,54px);bottom:26px;z-index:6;display:flex;gap:10px}
-.cta a,.drawbtn{font:700 14px Archivo,sans-serif;color:#10222a;background:var(--amber);border:0;border-radius:999px;padding:13px 20px;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.cta a.ghost{background:rgba(6,22,27,.55);color:var(--ink);border:1px solid rgba(243,234,216,.55);backdrop-filter:blur(8px)}
-.drawbtn{position:absolute;left:clamp(18px,4vw,54px);bottom:26px;z-index:7;background:rgba(6,22,27,.55);color:var(--ink);border:1px solid rgba(243,234,216,.55);backdrop-filter:blur(8px)}
-#draw{position:absolute;inset:0;z-index:6;touch-action:none;pointer-events:none}
-#draw.on{pointer-events:auto;cursor:crosshair}
-section{padding:110px clamp(20px,7vw,110px);max-width:1280px;margin:auto}
-.kicker{font-family:"Space Mono",monospace;color:var(--amber);letter-spacing:.22em;text-transform:uppercase;font-size:12px}
-h2{font-size:clamp(38px,6vw,76px);line-height:1.02;margin:16px 0 22px}
-.lead{font-size:clamp(17px,2vw,22px);line-height:1.55;color:#d8e2dd;max-width:760px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:44px}
-.card{border:1px solid rgba(243,234,216,.18);border-radius:22px;padding:28px;background:linear-gradient(160deg,rgba(255,180,84,.10),rgba(255,255,255,.02))}
-.card h3{font-size:26px;margin-bottom:10px}.card p{line-height:1.55;color:#cfdcd6}
-.hand{font-family:Caveat,cursive;color:#ffe2ae;font-size:30px;transform:rotate(-2deg);display:inline-block}
-footer{padding:70px clamp(20px,7vw,110px);border-top:1px solid rgba(243,234,216,.15);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#b9c8c1}
-@media(max-width:700px){#note-web,#note-film,#note-auto{display:none}.headline{top:13svh}.cta{right:16px;bottom:86px}.drawbtn{left:16px;bottom:86px}.station{bottom:12svh;width:92%}}
-@media(prefers-reduced-motion:reduce){.rec{animation:none}}
+:root {
+  --bg: #f5efe6;
+  --surface: #faf6f0;
+  --card: #ffffff;
+  --ink: #0f0f0f;
+  --muted: #665f57;
+  --ghost: #d9cfc2;
+  --accent: #ff5500;
+  --border: rgba(15, 15, 15, 0.14);
+  --hard-shadow: 4px 4px 0 #0f0f0f;
+  --sans: "Inter Tight", system-ui, sans-serif;
+  --mono: "Space Mono", ui-monospace, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #111111;
+  --surface: #181818;
+  --card: #1f1f1f;
+  --ink: #faf6f0;
+  --muted: #9e968d;
+  --ghost: #35322e;
+  --accent: #ff5500;
+  --border: rgba(250, 246, 240, 0.16);
+  --hard-shadow: 4px 4px 0 #ff5500;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.45;
+  overflow-x: hidden;
+  transition: background 0.28s ease, color 0.28s ease;
+}
+a { color: inherit; }
+button { font-family: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Quick Snappy Preloader ---------- */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+.preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+.preloader-inner { text-align: center; }
+.preloader-inner small {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 6px;
+}
+.preloader-inner strong {
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+
+/* ---------- Floating Pill Top Bar (two26 + quynh) ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px clamp(16px, 3.5vw, 44px);
+  pointer-events: none;
+}
+.topbar > * { pointer-events: auto; }
+.nav-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.nav-pill {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 999px;
+  transition: background 0.18s, color 0.18s;
+}
+.nav-pill:hover { background: var(--surface); color: var(--accent); }
+.brand-mark {
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 999px;
+}
+.brand-mark span { color: var(--accent); }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.invert-btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.invert-btn:hover { border-color: var(--accent); color: var(--accent); }
+.talk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 6px 6px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+}
+.talk-btn .arrow-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  transition: transform 0.2s;
+}
+.talk-btn:hover .arrow-dot { transform: rotate(45deg); }
+
+/* ---------- Left Vertical Progress Rail (mingshendu) ---------- */
+.rail {
+  position: fixed;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rail a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.rail a::before {
+  content: "";
+  width: 14px;
+  height: 2px;
+  background: var(--border);
+  transition: width 0.2s, background 0.2s;
+}
+.rail a.active { color: var(--accent); font-weight: 700; }
+.rail a.active::before { width: 26px; background: var(--accent); }
+
+/* ---------- Main Layout Container ---------- */
+.wrap {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4.5vw, 56px);
+}
+
+/* ---------- Hero: Split Creative-Tech HUD + Editorial Impact ---------- */
+.hero {
+  padding: clamp(20px, 3vw, 36px) 0 clamp(56px, 7vw, 90px);
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: clamp(20px, 3vw, 38px);
+  align-items: stretch;
+}
+.hero-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+.stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sticker {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.sticker.orange { background: var(--accent); color: #fff; border-color: var(--ink); }
+.hero-title {
+  font-size: clamp(46px, 7.2vw, 96px);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+.hero-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+.hero-sub {
+  max-width: 48ch;
+  font-size: clamp(16px, 1.5vw, 19px);
+  color: var(--muted);
+}
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.btn-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 13px 22px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  border: 2px solid var(--ink);
+  box-shadow: var(--hard-shadow);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.btn-solid:hover { transform: translate(-2px, -2px); }
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 13px 22px;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  cursor: pointer;
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Right Hero Instrument Card (quynh.moe inspired) */
+.hud-card {
+  position: relative;
+  border-radius: 24px;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  box-shadow: var(--hard-shadow);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  min-height: 410px;
+}
+.hud-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.hud-clock {
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-top: 8px;
+}
+.hud-dial-wrap {
+  position: relative;
+  height: 150px;
+  margin: 10px 0;
+  display: grid;
+  place-items: center;
+}
+.hud-dial-wrap svg { width: 100%; height: 100%; overflow: visible; }
+.hud-services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.hud-svc-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.hud-svc-btn.active, .hud-svc-btn:hover {
+  border-color: var(--accent);
+  background: rgba(255, 85, 0, 0.08);
+}
+.hud-svc-btn small {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+  display: block;
+}
+.hud-svc-btn b { font-size: 13px; display: block; margin-top: 2px; }
+
+/* ---------- Scroll-Reveal Manifesto (two26.studio) ---------- */
+.manifesto {
+  padding: clamp(56px, 8vw, 110px) 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+  display: block;
+}
+.manifesto-text {
+  font-size: clamp(28px, 4.4vw, 56px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+.manifesto-text .w {
+  color: var(--ghost);
+  transition: color 0.25s ease;
+}
+.manifesto-text .w.lit { color: var(--ink); }
+.manifesto-text .w.hot { color: var(--accent); }
+
+/* ---------- Section Headers ---------- */
+.sec { padding: clamp(56px, 7vw, 96px) 0; }
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.sec-title {
+  font-size: clamp(30px, 4.2vw, 54px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.sec-desc { max-width: 44ch; color: var(--muted); font-size: 15px; }
+
+/* ---------- 01 · AI Videos (10-Slot Filterable Grid) ---------- */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.filter-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.filter-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.filter-btn:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.work-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 12px;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.work-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ink);
+  box-shadow: var(--hard-shadow);
+}
+.media-box {
+  position: relative;
+  border-radius: 14px;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: #161616;
+  display: grid;
+  place-items: center;
+}
+.media-box.poster-a { background: radial-gradient(circle at 25% 25%, #ff5500 0%, #2a1208 55%, #101010 100%); }
+.media-box.poster-b { background: radial-gradient(circle at 75% 30%, #2b6cb0 0%, #0d1f33 55%, #0c0c0c 100%); }
+.media-box.poster-c { background: radial-gradient(circle at 50% 20%, #e09f3e 0%, #2e200b 55%, #111111 100%); }
+.media-box video, .media-box img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.play-badge {
+  position: relative;
+  z-index: 2;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f0f0f;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+.work-card:hover .play-badge { transform: scale(1.1); background: var(--accent); color: #fff; }
+.dur-tag {
+  position: absolute;
+  right: 10px; bottom: 10px;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(15, 15, 15, 0.78);
+  color: #fff;
+}
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 4px 4px;
+}
+.card-meta h3 {
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+.card-meta small {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  text-transform: uppercase;
+  display: block;
+}
+.mini-arrow {
+  width: 34px; height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s;
+}
+.work-card:hover .mini-arrow { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ---------- 02 · Web & AI Mockups ---------- */
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.showcase-panel {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: var(--hard-shadow);
+}
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.item-row:hover { border-color: var(--accent); transform: translateX(4px); }
+.item-row b { font-size: 15px; display: block; }
+.item-row span { font-size: 13px; color: var(--muted); }
+.item-row em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* ---------- 03 · Automation ("What & How We Automate") ---------- */
+.auto-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.auto-card {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--hard-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.auto-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.auto-card h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.auto-run {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.auto-run:hover { border-color: var(--accent); color: var(--accent); }
+.auto-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.auto-step {
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.25s, background 0.25s, transform 0.25s;
+}
+.auto-step.lit {
+  border-color: var(--accent);
+  background: rgba(255, 85, 0, 0.12);
+  transform: translateY(-2px);
+}
+.auto-step small {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--accent);
+  display: block;
+}
+.auto-step strong { font-size: 12.5px; display: block; margin-top: 3px; }
+
+/* ---------- Contact & Footer ---------- */
+.contact-banner {
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 26px;
+  padding: clamp(28px, 5vw, 56px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.contact-banner h2 {
+  font-size: clamp(30px, 4.5vw, 54px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.contact-banner p { color: var(--ghost); max-width: 44ch; margin-top: 10px; }
+footer {
+  padding: 36px 0 48px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Video Lightbox Dialog ---------- */
+dialog#video-modal {
+  margin: auto;
+  width: min(860px, 94vw);
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  padding: 18px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+dialog#video-modal::backdrop { background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px); }
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.modal-close {
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+.modal-stage {
+  aspect-ratio: 16/9;
+  border-radius: 14px;
+  background: #101010;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  text-align: center;
+  padding: 24px;
+}
+.modal-stage video, .modal-stage iframe { width: 100%; height: 100%; border: 0; }
+
+@media (max-width: 1060px) { .rail { display: none; } }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .video-grid { grid-template-columns: 1fr 1fr; }
+  .split-grid, .auto-grid { grid-template-columns: 1fr; }
+  .nav-group { display: none; }
+}
+@media (max-width: 600px) {
+  .video-grid { grid-template-columns: 1fr; }
+  .auto-steps { grid-template-columns: 1fr; }
+  .invert-btn { padding: 8px 10px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .work-card, .auto-step, .manifesto-text .w { transition: none; }
+}
 </style>
 </head>
 <body>
-<header class="hero" id="hero">
-  <canvas id="room" aria-label="Sahil's studio at night. Move your mouse to look around."></canvas>
-  <div class="shade"></div>
-  <canvas id="draw"></canvas>
-  <nav class="top"><span><span class="rec"></span>CAM 01 · SAHIL STUDIO</span><span>Web / AI Film / Automation</span></nav>
-  <div class="headline" id="headline">
-    <h1>SAHIL</h1>
-    <p>I make websites, AI films &amp; automations that turn attention into clients.</p>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <small>(2026) CREATIVE TECH FOLIO</small>
+    <strong>SAHIL STUDIO</strong>
   </div>
-  <div class="doodle" id="note-web">websites that sell<span class="arrow">↗</span></div>
-  <div class="doodle" id="note-film">AI films<span class="arrow">↙</span></div>
-  <div class="doodle" id="note-auto">automations ↴</div>
-  <div class="doodle" id="hint">move your mouse — look around my studio</div>
-  <div class="station"><b id="station-k">01 · Web Design</b><span id="station-t">The desk where visitors become enquiries.</span></div>
-  <button class="drawbtn" id="drawbtn" type="button">✎ Draw on my site</button>
-  <div class="cta"><a class="ghost" href="#work">View work</a><a href="#contact">Start a project</a></div>
+</div>
+
+<header class="topbar">
+  <a class="brand-mark" href="#top">SAHIL<span>.</span></a>
+  <nav class="nav-group" aria-label="Primary">
+    <a class="nav-pill" href="#videos">AI Videos</a>
+    <a class="nav-pill" href="#web-mockups">Web &amp; Mockups</a>
+    <a class="nav-pill" href="#automation">Automation</a>
+  </nav>
+  <div class="top-actions">
+    <button class="invert-btn" id="invert-btn" type="button" aria-pressed="false">Invert Color</button>
+    <a class="talk-btn" href="#contact">Let's Talk <span class="arrow-dot">↗</span></a>
+  </div>
 </header>
 
-<section id="work">
-  <p class="kicker">Selected work</p>
-  <h2>From a doodle,<br>to a scene, to a system.</h2>
-  <p class="lead">Every project starts as a rough sketch. Then it becomes a scene people remember, and a system that follows up while you sleep. <span class="hand">this site is the demo ↓</span></p>
-  <div class="cards">
-    <article class="card"><h3>Web Design</h3><p>Fast, cinematic websites built to convert — not just to look pretty in a screenshot.</p></article>
-    <article class="card"><h3>AI Film</h3><p>Short AI films and reels directed like cinema: camera first, story first, hook in seconds.</p></article>
-    <article class="card"><h3>Automation</h3><p>Lead capture, WhatsApp and email follow-up, and workflows that answer before your competitor does.</p></article>
-  </div>
-</section>
+<nav class="rail" aria-label="Section progress">
+  <a href="#top" class="active">01</a>
+  <a href="#videos">02</a>
+  <a href="#web-mockups">03</a>
+  <a href="#automation">04</a>
+  <a href="#contact">05</a>
+</nav>
 
-<section id="contact">
-  <p class="kicker">Next scene</p>
-  <h2>Your project is<br>the next scene.</h2>
-  <p class="lead">Tell me what you are building. I will reply with the first sketch of how it could look, move, and sell.</p>
-  <p style="margin-top:34px"><a href="mailto:hello@example.com" style="color:var(--amber);font-size:22px;font-weight:700">hello@example.com</a></p>
-</section>
-<footer><span>© Sahil — Drawn to Life</span><span class="hand">drawn, filmed &amp; automated by hand</span></footer>
+<main class="wrap">
+  <!-- 01 · Hero -->
+  <section class="hero" id="top">
+    <div class="hero-main">
+      <div class="stickers">
+        <span class="sticker orange">AI Video Director</span>
+        <span class="sticker">Web &amp; Creative Tech</span>
+        <span class="sticker">Business Automation</span>
+      </div>
+
+      <h1 class="hero-title">
+        AI VIDEOS,<br>
+        <em>SHARP WEB</em> &amp;<br>
+        AUTOMATION.
+      </h1>
+
+      <p class="hero-sub">
+        I produce AI video series, business ads &amp; UGC, build fast creative websites, craft AI product mockups, and wire up the automations that turn attention into booked calls.
+      </p>
+
+      <div class="hero-cta-row">
+        <a class="btn-solid" href="#videos">Watch 10 AI Reels ↓</a>
+        <a class="btn-outline" href="#automation">See What I Automate</a>
+      </div>
+    </div>
+
+    <aside class="hud-card" id="hud-card" aria-label="Studio Instrument Panel">
+      <div class="hud-top">
+        <span>SAHIL STUDIO // IST</span>
+        <span id="hud-idx">01 / 04</span>
+      </div>
+      <div class="hud-clock" id="hud-clock">06:39</div>
+      <div class="hud-dial-wrap">
+        <svg viewBox="0 0 320 140" aria-hidden="true">
+          <g id="dial-rays" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"></g>
+          <circle cx="160" cy="130" r="6" fill="#ff5500"/>
+        </svg>
+      </div>
+      <div class="hud-services" id="hud-services">
+        <button class="hud-svc-btn active" data-svc="0" data-href="#videos" type="button"><small>01</small><b>AI Videos (10)</b></button>
+        <button class="hud-svc-btn" data-svc="1" data-href="#web-mockups" type="button"><small>02</small><b>Web Development</b></button>
+        <button class="hud-svc-btn" data-svc="2" data-href="#web-mockups" type="button"><small>03</small><b>AI Mockups</b></button>
+        <button class="hud-svc-btn" data-svc="3" data-href="#automation" type="button"><small>04</small><b>Automation</b></button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Scroll-Driven Manifesto -->
+  <section class="manifesto" aria-label="Studio Manifesto">
+    <span class="eyebrow">A bit about how we build</span>
+    <p class="manifesto-text" id="manifesto-text"
+       data-text="Most portfolios look like templates. We combine *AI video*, *interactive web*, *product mockups* and *real automation* so your brand looks bigger and replies faster.">
+    </p>
+  </section>
+
+  <!-- 02 · AI Videos (10-Slot Filterable Showcase) -->
+  <section class="sec" id="videos">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">01 / AI Video Showcase (10 Slots)</span>
+        <h2 class="sec-title">AI Series, Ads &amp; UGC.</h2>
+      </div>
+      <p class="sec-desc">Filter by format and click any reel to preview. Ready to swap in your 10 `.mp4` or YouTube/Vimeo links.</p>
+    </div>
+
+    <div class="filter-row" role="group" aria-label="Filter AI videos">
+      <button class="filter-btn active" data-filter="all" type="button">All (10)</button>
+      <button class="filter-btn" data-filter="series" type="button">AI Video Series</button>
+      <button class="filter-btn" data-filter="ads" type="button">Business Ads</button>
+      <button class="filter-btn" data-filter="ugc" type="button">UGC &amp; Reels</button>
+    </div>
+
+    <div class="video-grid" id="video-grid"></div>
+  </section>
+
+  <!-- 03 · Web Development & AI Mockups -->
+  <section class="sec" id="web-mockups" style="padding-top:0">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">02 &amp; 03 / Digital Craft</span>
+        <h2 class="sec-title">Websites &amp; AI Mockups.</h2>
+      </div>
+      <p class="sec-desc">Custom web builds paired with studio-grade AI product and brand mockups.</p>
+    </div>
+
+    <div class="split-grid">
+      <div class="showcase-panel">
+        <span class="eyebrow">02 / Web Development</span>
+        <h3 style="font-size:24px;font-weight:800">Selected Websites</h3>
+        <div class="item-list" id="web-list"></div>
+      </div>
+
+      <div class="showcase-panel">
+        <span class="eyebrow">03 / AI Mockups</span>
+        <h3 style="font-size:24px;font-weight:800">Product &amp; Brand Concepts</h3>
+        <div class="item-list" id="mockup-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Automation: What & How We Automate -->
+  <section class="sec" id="automation" style="padding-top:0">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">04 / Automation Systems</span>
+        <h2 class="sec-title">What &amp; How We Automate.</h2>
+      </div>
+      <p class="sec-desc">Click <strong>Run Demo</strong> on any workflow to see the exact Trigger → AI Engine → Output pipeline.</p>
+    </div>
+
+    <div class="auto-grid" id="auto-grid"></div>
+  </section>
+
+  <!-- 05 · Contact -->
+  <section class="sec" id="contact" style="padding-top:0">
+    <div class="contact-banner">
+      <div>
+        <h2>Need AI videos, a sharp site, or automation?</h2>
+        <p>Send your brief or product link — I'll reply with concepts, timeline, and how we can automate the follow-up.</p>
+      </div>
+      <a class="btn-solid" href="https://github.com/sahiltolani30" target="_blank" rel="noreferrer">Message Sahil ↗</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 SAHIL STUDIO</span>
+    <span>AI VIDEOS · WEB · MOCKUPS · AUTOMATION</span>
+  </footer>
+</main>
+
+<dialog id="video-modal" aria-labelledby="modal-title">
+  <div class="modal-head">
+    <div>
+      <small id="modal-cat" style="font-family:var(--mono);font-size:11px;color:var(--accent);text-transform:uppercase"></small>
+      <h3 id="modal-title" style="font-size:20px;font-weight:800"></h3>
+    </div>
+    <button class="modal-close" id="modal-close" type="button">Close ✕</button>
+  </div>
+  <div class="modal-stage" id="modal-stage"></div>
+</dialog>
 
 <script>
-const TOTAL=121, canvas=document.getElementById('room'), ctx=canvas.getContext('2d');
-const frames=[], stations=[
- {k:'01 · Web Design',t:'The desk where visitors become enquiries.'},
- {k:'02 · AI Film',t:'Directed like cinema. Built to stop the scroll.'},
- {k:'03 · Automation',t:'Systems that follow up while you sleep.'}];
-let target=60,current=60,loaded=0;
-function src(i){return `assets/frames/frame_${String(i+1).padStart(3,'0')}.webp`}
-for(let i=0;i<TOTAL;i++){const im=new Image();im.onload=()=>{loaded++;if(i===60)draw(60)};im.src=src(i);frames.push(im)}
-function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*d;canvas.height=innerHeight*d;draw(Math.round(current))}
-function draw(i){const im=frames[i];if(!im||!im.complete||!im.naturalWidth)return;
- const s=Math.max(canvas.width/im.naturalWidth,canvas.height/im.naturalHeight);
- const w=im.naturalWidth*s,h=im.naturalHeight*s;
- ctx.drawImage(im,(canvas.width-w)/2,(canvas.height-h)/2,w,h)}
-addEventListener('resize',resize);resize();
-const hero=document.getElementById('hero'),headline=document.getElementById('headline');
-function setFromX(x){const r=Math.min(1,Math.max(0,x/innerWidth));target=r*(TOTAL-1);
- const s=stations[r<.36?0:r<.68?1:2];
- document.getElementById('station-k').textContent=s.k;
- document.getElementById('station-t').textContent=s.t;
- document.getElementById('note-web').style.opacity=r<.45?1:.25;
- document.getElementById('note-film').style.opacity=r>.45?1:.25;
- document.getElementById('note-auto').style.opacity=r>.62?1:.25;}
-hero.addEventListener('pointermove',e=>{
- if(drawOn)return;
- setFromX(e.clientX);
- const dy=(e.clientY/innerHeight-.5)*-14,dx=(e.clientX/innerWidth-.5)*-10;
- headline.style.transform=`translate(${dx}px,${dy}px)`;});
-let idle=setTimeout(auto,3500),dir=1;
-function auto(){const step=()=>{target+=dir*.35;if(target>TOTAL-8||target<8)dir*=-1;setFromX(target/(TOTAL-1)*innerWidth);idle=requestAnimationFrame(step)};step()}
-hero.addEventListener('pointerdown',()=>{cancelAnimationFrame(idle);clearTimeout(idle)});
-(function loop(){current+=(target-current)*.075;draw(Math.round(current));requestAnimationFrame(loop)})();
-// visitor doodle layer
-const dc=document.getElementById('draw'),dctx=dc.getContext('2d'),btn=document.getElementById('drawbtn');
-let drawOn=false,drawing=false,last=null;
-function dresize(){dc.width=innerWidth;dc.height=innerHeight;dctx.lineWidth=3;dctx.lineCap='round';dctx.strokeStyle='#ffe2ae'}
-addEventListener('resize',dresize);dresize();
-btn.onclick=()=>{drawOn=!drawOn;dc.classList.toggle('on',drawOn);btn.textContent=drawOn?'✓ Done drawing':'✎ Draw on my site';if(!drawOn)dctx.clearRect(0,0,dc.width,dc.height)};
-dc.addEventListener('pointerdown',e=>{drawing=true;last=[e.clientX,e.clientY]});
-dc.addEventListener('pointermove',e=>{if(!drawing)return;dctx.beginPath();dctx.moveTo(...last);dctx.lineTo(e.clientX,e.clientY);dctx.stroke();last=[e.clientX,e.clientY]});
-addEventListener('pointerup',()=>drawing=false);
+(() => {
+  "use strict";
+
+  // =========================================================================
+  // EASY CONTENT CONFIG — Swap in Sahil's 10 real AI videos, websites & mockups
+  // =========================================================================
+  const AI_VIDEOS = [
+    { id: 1,  title: "Founder Origin — Ep. 01",     cat: "series", label: "AI Video Series", dur: "00:45", cls: "poster-a", url: "" },
+    { id: 2,  title: "Cyber Studio — Ep. 02",       cat: "series", label: "AI Video Series", dur: "00:52", cls: "poster-b", url: "" },
+    { id: 3,  title: "Future Craft — Ep. 03",       cat: "series", label: "AI Video Series", dur: "00:38", cls: "poster-c", url: "" },
+    { id: 4,  title: "Luxury Watch Launch Ad",      cat: "ads",    label: "Business Ad",     dur: "00:24", cls: "poster-b", url: "" },
+    { id: 5,  title: "SaaS Product Commercial",     cat: "ads",    label: "Business Ad",     dur: "00:30", cls: "poster-a", url: "" },
+    { id: 6,  title: "Sneaker Drop 3D AI Spot",     cat: "ads",    label: "Business Ad",     dur: "00:18", cls: "poster-c", url: "" },
+    { id: 7,  title: "Skincare Morning UGC",        cat: "ugc",    label: "UGC Reel",        dur: "00:22", cls: "poster-c", url: "" },
+    { id: 8,  title: "App Walkthrough Hook",        cat: "ugc",    label: "UGC Reel",        dur: "00:27", cls: "poster-a", url: "" },
+    { id: 9,  title: "Coffee Brand Story Reel",     cat: "ugc",    label: "UGC Reel",        dur: "00:20", cls: "poster-b", url: "" },
+    { id: 10, title: "Real Estate AI Tour Ad",      cat: "ads",    label: "Business Ad",     dur: "00:35", cls: "poster-a", url: "" }
+  ];
+
+  const WEBSITES = [
+    { name: "Sahil Studio Folio", desc: "Creative-tech portfolio with kinetic HUD & video showcase", tag: "LIVE SITE ↗", href: "#top" },
+    { name: "Client Website 02",  desc: "High-converting landing page + booking flow", tag: "ADD URL ↗", href: "#contact" },
+    { name: "Client Website 03",  desc: "Interactive product launch & brand site", tag: "ADD URL ↗", href: "#contact" }
+  ];
+
+  const MOCKUPS = [
+    { name: "Packaging & Bottle Renders", desc: "Studio-lit AI product mockups without a physical shoot", tag: "MOCKUP 01", href: "#contact" },
+    { name: "Apparel & Merch Lookbook",   desc: "Consistent model + fabric lighting across 20+ SKUs", tag: "MOCKUP 02", href: "#contact" },
+    { name: "SaaS & Device Scenes",       desc: "Editorial desk & hand-held device mockups for launches", tag: "MOCKUP 03", href: "#contact" }
+  ];
+
+  const AUTOMATIONS = [
+    {
+      title: "Lead Capture → Instant WhatsApp & Email",
+      steps: [
+        { k: "01 TRIGGER", v: "Form / DM / Ad Lead" },
+        { k: "02 AI ENGINE", v: "Qualifies & drafts reply" },
+        { k: "03 OUTPUT", v: "WhatsApp + CRM + Calendar" }
+      ]
+    },
+    {
+      title: "AI Video & Content Production Pipeline",
+      steps: [
+        { k: "01 TRIGGER", v: "Topic or Product Brief" },
+        { k: "02 AI ENGINE", v: "Script, voice & shot prompts" },
+        { k: "03 OUTPUT", v: "Ready-to-post Reels & Ads" }
+      ]
+    },
+    {
+      title: "Follow-Up & No-Show Recovery",
+      steps: [
+        { k: "01 TRIGGER", v: "Unanswered quote / missed call" },
+        { k: "02 AI ENGINE", v: "Personalized context check" },
+        { k: "03 OUTPUT", v: "Timed WhatsApp / Email nudge" }
+      ]
+    },
+    {
+      title: "Client Ops & Daily Summary Bot",
+      steps: [
+        { k: "01 TRIGGER", v: "Inbox, Notion & Stripe events" },
+        { k: "02 AI ENGINE", v: "Summarizes tasks & revenue" },
+        { k: "03 OUTPUT", v: "Morning brief on WhatsApp" }
+      ]
+    }
+  ];
+
+  // ---------- Preloader ----------
+  window.addEventListener("load", () => {
+    setTimeout(() => document.getElementById("preloader").classList.add("hide"), 320);
+  });
+
+  // ---------- Theme Invert Toggle ----------
+  const invertBtn = document.getElementById("invert-btn");
+  invertBtn.addEventListener("click", () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+    invertBtn.setAttribute("aria-pressed", String(!isDark));
+  });
+
+  // ---------- Live Clock & Radiating Dial (quynh.moe HUD) ----------
+  const clockEl = document.getElementById("hud-clock");
+  function tickClock() {
+    const d = new Date();
+    clockEl.textContent = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  }
+  tickClock();
+  setInterval(tickClock, 15000);
+
+  const raysGroup = document.getElementById("dial-rays");
+  const rayLines = [];
+  for (let i = 0; i <= 24; i++) {
+    const ang = Math.PI + (i / 24) * Math.PI;
+    const x2 = 160 + Math.cos(ang) * 120;
+    const y2 = 130 + Math.sin(ang) * 108;
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", "160");
+    line.setAttribute("y1", "130");
+    line.setAttribute("x2", x2.toFixed(1));
+    line.setAttribute("y2", y2.toFixed(1));
+    raysGroup.appendChild(line);
+    rayLines.push(line);
+  }
+
+  document.getElementById("hud-card").addEventListener("pointermove", (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const rx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    const activeIdx = Math.round(rx * 24);
+    rayLines.forEach((l, idx) => {
+      const hot = Math.abs(idx - activeIdx) <= 1;
+      l.setAttribute("stroke", hot ? "#ff5500" : "currentColor");
+      l.setAttribute("stroke-opacity", hot ? "0.95" : "0.22");
+      l.setAttribute("stroke-width", hot ? "2.2" : "1.2");
+    });
+  });
+
+  document.querySelectorAll(".hud-svc-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".hud-svc-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("hud-idx").textContent = `0${Number(btn.dataset.svc) + 1} / 04`;
+      const target = document.querySelector(btn.dataset.href);
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  // ---------- Scroll-Reveal Manifesto (two26.studio) ----------
+  const mEl = document.getElementById("manifesto-text");
+  const rawWords = mEl.dataset.text.split(" ");
+  mEl.innerHTML = rawWords.map(w => {
+    const isHot = w.startsWith("*") && w.replace(/[.,]/g, "").endsWith("*");
+    const clean = w.replace(/\*/g, "");
+    return `<span class="w" data-hot="${isHot ? 1 : 0}">${clean}</span>`;
+  }).join(" ");
+  const wordSpans = [...mEl.querySelectorAll(".w")];
+
+  function updateManifesto() {
+    const rect = mEl.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.85 - rect.top) / (rect.height + window.innerHeight * 0.35)));
+    const litCount = Math.floor(progress * wordSpans.length);
+    wordSpans.forEach((sp, i) => {
+      const on = i <= litCount;
+      sp.classList.toggle("lit", on && sp.dataset.hot === "0");
+      sp.classList.toggle("hot", on && sp.dataset.hot === "1");
+    });
+  }
+  window.addEventListener("scroll", updateManifesto, { passive: true });
+  updateManifesto();
+
+  // ---------- Render 10 AI Videos + Filter + Lightbox ----------
+  const vGrid = document.getElementById("video-grid");
+  const modal = document.getElementById("video-modal");
+  const modalStage = document.getElementById("modal-stage");
+
+  function renderVideos(filter) {
+    const items = filter === "all" ? AI_VIDEOS : AI_VIDEOS.filter(v => v.cat === filter);
+    vGrid.innerHTML = items.map(v => `
+      <article class="work-card" data-vid="${v.id}" tabindex="0" role="button" aria-label="Play ${v.title}">
+        <div class="media-box ${v.cls}">
+          <span class="play-badge">▶</span>
+          <span class="dur-tag">${v.dur}</span>
+        </div>
+        <div class="card-meta">
+          <div>
+            <small>${v.label}</small>
+            <h3>${v.title}</h3>
+          </div>
+          <span class="mini-arrow">↗</span>
+        </div>
+      </article>
+    `).join("");
+
+    vGrid.querySelectorAll(".work-card").forEach(card => {
+      const open = () => {
+        const item = AI_VIDEOS.find(x => x.id === Number(card.dataset.vid));
+        if (!item) return;
+        document.getElementById("modal-cat").textContent = `${item.label} · ${item.dur}`;
+        document.getElementById("modal-title").textContent = item.title;
+        if (item.url) {
+          modalStage.innerHTML = `<video src="${item.url}" controls autoplay playsinline></video>`;
+        } else {
+          modalStage.innerHTML = `<div><p style="font-family:var(--mono);color:#ff5500;font-size:12px;margin-bottom:8px">SLOT #${String(item.id).padStart(2, "0")} READY</p><p style="font-size:18px;font-weight:700">${item.title}</p><p style="color:#aaa;margin-top:6px;font-size:14px">Drop your .mp4 path into <code>AI_VIDEOS[${item.id - 1}].url</code> to play this reel here.</p></div>`;
+        }
+        modal.showModal();
+      };
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    });
+  }
+  renderVideos("all");
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderVideos(btn.dataset.filter);
+    });
+  });
+
+  document.getElementById("modal-close").addEventListener("click", () => {
+    modalStage.innerHTML = "";
+    modal.close();
+  });
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) { modalStage.innerHTML = ""; modal.close(); }
+  });
+
+  // ---------- Render Websites & AI Mockups ----------
+  document.getElementById("web-list").innerHTML = WEBSITES.map(w => `
+    <a class="item-row" href="${w.href}">
+      <div><b>${w.name}</b><span>${w.desc}</span></div>
+      <em>${w.tag}</em>
+    </a>
+  `).join("");
+
+  document.getElementById("mockup-list").innerHTML = MOCKUPS.map(m => `
+    <a class="item-row" href="${m.href}">
+      <div><b>${m.name}</b><span>${m.desc}</span></div>
+      <em>${m.tag}</em>
+    </a>
+  `).join("");
+
+  // ---------- Render Automations + Live Demo Trigger ----------
+  const autoGrid = document.getElementById("auto-grid");
+  autoGrid.innerHTML = AUTOMATIONS.map((a, idx) => `
+    <article class="auto-card" data-auto="${idx}">
+      <div class="auto-card-top">
+        <h3>${a.title}</h3>
+        <button class="auto-run" type="button">Run Demo ▶</button>
+      </div>
+      <div class="auto-steps">
+        ${a.steps.map(s => `<div class="auto-step"><small>${s.k}</small><strong>${s.v}</strong></div>`).join("")}
+      </div>
+    </article>
+  `).join("");
+
+  autoGrid.querySelectorAll(".auto-run").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const steps = [...btn.closest(".auto-card").querySelectorAll(".auto-step")];
+      steps.forEach(s => s.classList.remove("lit"));
+      steps.forEach((s, i) => setTimeout(() => s.classList.add("lit"), i * 280));
+    });
+  });
+
+  // ---------- Left Progress Rail Active State ----------
+  const railLinks = [...document.querySelectorAll(".rail a")];
+  const secEls = railLinks.map(a => document.querySelector(a.getAttribute("href")));
+  window.addEventListener("scroll", () => {
+    const mid = window.scrollY + window.innerHeight * 0.4;
+    let cur = 0;
+    secEls.forEach((el, i) => { if (el && el.offsetTop <= mid) cur = i; });
+    railLinks.forEach((a, i) => a.classList.toggle("active", i === cur));
+  }, { passive: true });
+})();
 </script>
 </body>
 </html>
