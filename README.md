@@ -9,10 +9,14 @@ Any static server, e.g. `python3 -m http.server 8000`
 then open http://localhost:8000
 
 ## Workflow (Muse + Agy + Sahil)
-- Muse builds/tests on its server, copies same code to Sahil's Mac
-  (~/Documents/Sahil_Portfolio) and commits here.
-- Agy opens the Mac folder in Antigravity, runs locally, pushes changes.
-- Pull before editing, push after. One editor per file at a time.
+- `main` is the clean, working version. Nobody pushes directly to `main`.
+- Muse works on `muse/<topic>` branches, Agy on `agy/<topic>` branches,
+  always starting from latest `main`.
+- Push the branch, open a Pull Request, review/test, merge into `main`,
+  delete the branch.
+- One owner per file at a time when possible, so merges stay conflict-free.
+- Sahil does not run Git: Muse pushes branches, Agy tests locally on the
+  Mac and handles merging into `main`.
 
 ## Status
 - 2026-12-19: Hero v1 built from QC-passed 121-frame AI video
