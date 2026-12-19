@@ -1,1 +1,17 @@
+# macOS
 .DS_Store
+._*
+
+# Dependencies & builds
+node_modules/
+dist/
+build/
+.next/
+out/
+.vite/
+
+# Environment & logs
+.env
+.env.*
+!.env.example
+*.log
