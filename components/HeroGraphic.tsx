@@ -8,21 +8,20 @@
 export default function HeroGraphic() {
   return (
     <div className="ghero">
-      <svg
-        className="ghero-loops"
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="xMidYMid slice"
-        aria-hidden="true"
-      >
-        <path
-          className="ghero-loop ghero-loop-left"
-          d="M-40 620 C 120 560, 210 640, 150 730 C 95 812, -30 800, -60 900"
-        />
-        <path
-          className="ghero-loop ghero-loop-right"
-          d="M1480 560 C 1330 500, 1240 590, 1300 685 C 1355 772, 1475 755, 1500 860"
-        />
-      </svg>
+      {/* Double overlapping circle loops bleeding off both edges,
+          like the reference: large, centred on the headline/character
+          band. Each ring draws in once, then stays static. */}
+      <div className="ghero-loops" aria-hidden="true">
+        {["left-a", "left-b", "right-a", "right-b"].map((side) => (
+          <svg
+            key={side}
+            className={`ghero-ring ghero-ring-${side}`}
+            viewBox="0 0 100 100"
+          >
+            <circle cx="50" cy="50" r="46" />
+          </svg>
+        ))}
+      </div>
 
       <nav className="ghero-nav" aria-label="Main">
         <div className="ghero-nav-left">

@@ -1543,21 +1543,51 @@ footer a {
 .ghero-loops {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  z-index: 2;
   pointer-events: none;
 }
-.ghero-loop {
+/* Double overlapping rings per side, sized off the smaller viewport
+   axis so they stay large and centred on the headline/character band
+   at every aspect ratio instead of shrinking into a corner. */
+.ghero-ring {
+  position: absolute;
+  width: min(31vw, 54svh);
+  aspect-ratio: 1;
+  overflow: visible;
+}
+.ghero-ring circle {
   fill: none;
   stroke: var(--orange);
-  stroke-width: 26;
+  stroke-width: 5;
   stroke-linecap: round;
-  stroke-dasharray: 1200;
-  stroke-dashoffset: 1200;
+  stroke-dasharray: 289;
+  stroke-dashoffset: 289;
   animation: ghero-draw 0.55s ease-out 0.15s forwards;
 }
-.ghero-loop-right {
+.ghero-ring-left-a {
+  left: calc(min(31vw, 54svh) * -0.62);
+  top: 36svh;
+}
+.ghero-ring-left-b {
+  left: calc(min(31vw, 54svh) * -0.42);
+  top: 53svh;
+}
+.ghero-ring-left-b circle {
+  animation-delay: 0.25s;
+}
+.ghero-ring-right-a {
+  right: calc(min(31vw, 54svh) * -0.62);
+  top: 26svh;
+}
+.ghero-ring-right-b {
+  right: calc(min(31vw, 54svh) * -0.42);
+  top: 43svh;
+}
+.ghero-ring-right-a circle {
   animation-delay: 0.3s;
+}
+.ghero-ring-right-b circle {
+  animation-delay: 0.4s;
 }
 @keyframes ghero-draw {
   to {
@@ -1655,24 +1685,30 @@ footer a {
   background: #111;
   color: #fff;
   font-weight: 650;
-  font-size: clamp(0.72rem, 1.35vw, 1.05rem);
-  padding: 0.45em 1.1em;
+  font-size: clamp(0.68rem, 1.15vw, 1rem);
+  padding: 0.42em 1em;
   border-radius: 999px;
   white-space: nowrap;
 }
-.ghero-sticker-1 {
-  left: 9%;
-  top: 16%;
-  transform: rotate(-7deg);
-}
+/* Stickers sit ON the headline letters, interrupting them like the
+   reference — never floating in the empty margins. Positions are
+   relative to the type block, whose two lines fill its height. */
 .ghero-sticker-2 {
-  left: 42%;
-  top: -4%;
-  transform: rotate(4deg);
+  /* AI videos & websites — across the top line, centre-right */
+  left: 47%;
+  top: 14%;
+  transform: rotate(3deg);
+}
+.ghero-sticker-1 {
+  /* Independent studio — across the second line, left-centre */
+  left: 29%;
+  top: 52%;
+  transform: rotate(-8deg);
 }
 .ghero-sticker-3 {
-  right: 7%;
-  top: 58%;
+  /* Automation & mockups — just below the headline, right */
+  left: 59%;
+  top: 96%;
   transform: rotate(-5deg);
 }
 
@@ -1718,17 +1754,36 @@ footer a {
   .ghero-line-2 {
     font-size: 15.5vw;
   }
-  .ghero-sticker-1 {
-    left: 2%;
-    top: 6%;
+  .ghero-ring {
+    width: 46vw;
+  }
+  .ghero-ring-left-a {
+    left: -29vw;
+    top: 26svh;
+  }
+  .ghero-ring-left-b {
+    left: -19vw;
+    top: 40svh;
+  }
+  .ghero-ring-right-a {
+    right: -29vw;
+    top: 18svh;
+  }
+  .ghero-ring-right-b {
+    right: -19vw;
+    top: 32svh;
   }
   .ghero-sticker-2 {
-    left: 34%;
-    top: -14%;
+    left: 36%;
+    top: 10%;
+  }
+  .ghero-sticker-1 {
+    left: 7%;
+    top: 52%;
   }
   .ghero-sticker-3 {
-    right: 2%;
-    top: 72%;
+    left: 40%;
+    top: 96%;
   }
   .ghero-video {
     /* Portrait: frame is width-bound, so centre it in the leftover
@@ -1743,7 +1798,7 @@ footer a {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ghero-loop {
+  .ghero-ring circle {
     animation: none;
     stroke-dashoffset: 0;
   }
