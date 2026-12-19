@@ -1529,7 +1529,11 @@ footer a {
   --peach: #fae3e2;
   --orange: #f95400;
   position: relative;
-  min-height: 100svh;
+  /* Exactly one viewport tall at every size: nav + headline take their
+     natural height and the video flexes into what remains (below), so
+     heads/cats can never be pushed or cropped out of the hero. */
+  height: 100svh;
+  min-height: 560px;
   background: var(--peach);
   color: #111;
   overflow: hidden;
@@ -1637,11 +1641,13 @@ footer a {
   white-space: nowrap;
 }
 .ghero-line-1 {
-  font-size: clamp(2.6rem, 9.2vw, 9.5rem);
+  /* Capped by height as well as width so short viewports
+     (1280x720, 1366x768) still leave room for full characters. */
+  font-size: clamp(2.6rem, min(9.2vw, 14.5svh), 9.5rem);
   margin-left: 6vw;
 }
 .ghero-line-2 {
-  font-size: clamp(3.4rem, 12.5vw, 13rem);
+  font-size: clamp(3.4rem, min(12.5vw, 19.5svh), 13rem);
 }
 .ghero-sticker {
   position: absolute;
@@ -1673,18 +1679,31 @@ footer a {
 .ghero-video {
   position: relative;
   z-index: 3;
-  width: 100vw;
-  height: min(54svh, 620px);
-  margin: auto auto 0;
-  object-fit: cover;
-  /* Crop the empty peach above the heads so characters read large
-     like the reference; bottom anchor keeps both cats fully visible. */
+  /* The loop asset is pre-cropped to the characters (1280x570, empty
+     peach above the heads removed). It flexes into the space left
+     under the headline and is CONTAINED, never covered: the whole
+     frame — full heads, SA/HIL signs, legs, both cats — is visible
+     at every viewport. The old cover + bottom-anchor cropped heads
+     off on wide screens (1920x1080 showed only legs/signs/cats).
+     Letterbox space is the same peach, so no seam shows. */
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
   object-position: 50% 100%;
-  /* Video background recolored to exactly --peach (#fae3e2); no blend,
+  /* Video background recolored to --peach (#fae3e2); no blend,
      no rectangle edge — one seamless color across the whole hero.
      Top feather masks any compression-noise line at the seam. */
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28px);
-  mask-image: linear-gradient(to bottom, transparent, #000 28px);
+  /* Feather top and side edges so compression noise can't draw a
+     rectangle seam where the contained frame meets the page peach. */
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, #000 28px),
+    linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 28px),
+    linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  mask-composite: intersect;
   display: block;
 }
 
@@ -1712,10 +1731,15 @@ footer a {
     top: 72%;
   }
   .ghero-video {
-    width: 100vw;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: contain;
+    /* Portrait: frame is width-bound, so centre it in the leftover
+       space instead of pinning it to the bottom with a big gap
+       under the headline. Whole frame still always visible. */
+    object-position: 50% 42%;
+  }
+}
+@media (min-width: 721px) and (max-aspect-ratio: 1 / 1) {
+  .ghero-video {
+    object-position: 50% 42%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
