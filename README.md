@@ -21,3 +21,7 @@ then open http://localhost:8000
 ## Status
 - 2026-12-19: Hero v1 built from QC-passed 121-frame AI video
   (1920x1080, 24fps, 5.04s), frames in assets/frames (WebP).
+- 2026-12-19: Complete rebuild with Taste Skill 2.6 (feature layout)
+  on muse/taste-rebuild: eight sections, sketch-to-room comparison,
+  film stills strip, accessible look-around slider, draw layer.
+  Contact links to GitHub only until real email/WhatsApp are added.
