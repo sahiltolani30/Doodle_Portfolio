@@ -1543,7 +1543,13 @@ footer a {
 .ghero-loops {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  /* Above the video (z-index 3): the video frame is opaque peach, so
+     rings behind it stopped dead at the frame edges beside the cats.
+     Same z-index as .ghero-type but earlier in the DOM, so headline,
+     stickers and nav still paint over the rings; the arcs themselves
+     stay in the side margins beside the characters/cats, continuous
+     over the background like the reference. */
+  z-index: 4;
   pointer-events: none;
 }
 /* Double overlapping rings per side, sized off the smaller viewport
