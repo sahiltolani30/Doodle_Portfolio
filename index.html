@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAHIL — Web, AI Film, Automation</title>
+<meta name="description" content="Sahil builds websites, AI films and automations that turn attention into clients.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Caveat:wght@600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f3ead8;--amber:#ffb454;--teal:#0b2229}
+*{margin:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#06161b;color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden}
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#06161b}
+#room{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,14,18,.62),transparent 34%,transparent 62%,rgba(3,14,18,.72));pointer-events:none}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,54px);font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;z-index:5}
+.rec{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4545;margin-right:8px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.headline{position:absolute;top:11svh;left:0;right:0;text-align:center;z-index:4;pointer-events:none;padding:0 16px}
+.headline h1{font-size:clamp(64px,13vw,190px);line-height:.9;font-weight:900;letter-spacing:.02em;text-shadow:0 8px 44px rgba(0,0,0,.55)}
+.headline p{margin-top:14px;font-size:clamp(15px,2vw,21px);font-weight:500;color:#ffe9c4;text-shadow:0 2px 18px #000}
+.doodle{position:absolute;z-index:4;font-family:Caveat,cursive;color:#ffe2ae;text-shadow:0 2px 12px #000;pointer-events:none;transition:opacity .35s}
+.doodle .arrow{display:block;font-size:34px;line-height:.7;transform:rotate(18deg)}
+#note-web{left:6vw;bottom:24svh;font-size:30px;transform:rotate(-5deg)}
+#note-film{right:7vw;bottom:30svh;font-size:30px;transform:rotate(4deg);text-align:right}
+#note-auto{right:12vw;top:30svh;font-size:28px;transform:rotate(-3deg)}
+#hint{left:50%;bottom:15svh;transform:translateX(-50%) rotate(-2deg);font-size:29px;white-space:nowrap}
+.station{position:absolute;left:50%;bottom:7.5svh;transform:translateX(-50%);z-index:5;text-align:center;pointer-events:none}
+.station b{display:block;font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+.station span{font-size:15px;color:#fff3df;text-shadow:0 2px 14px #000}
+.cta{position:absolute;right:clamp(18px,4vw,54px);bottom:26px;z-index:6;display:flex;gap:10px}
+.cta a,.drawbtn{font:700 14px Archivo,sans-serif;color:#10222a;background:var(--amber);border:0;border-radius:999px;padding:13px 20px;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cta a.ghost{background:rgba(6,22,27,.55);color:var(--ink);border:1px solid rgba(243,234,216,.55);backdrop-filter:blur(8px)}
+.drawbtn{position:absolute;left:clamp(18px,4vw,54px);bottom:26px;z-index:7;background:rgba(6,22,27,.55);color:var(--ink);border:1px solid rgba(243,234,216,.55);backdrop-filter:blur(8px)}
+#draw{position:absolute;inset:0;z-index:6;touch-action:none;pointer-events:none}
+#draw.on{pointer-events:auto;cursor:crosshair}
+section{padding:110px clamp(20px,7vw,110px);max-width:1280px;margin:auto}
+.kicker{font-family:"Space Mono",monospace;color:var(--amber);letter-spacing:.22em;text-transform:uppercase;font-size:12px}
+h2{font-size:clamp(38px,6vw,76px);line-height:1.02;margin:16px 0 22px}
+.lead{font-size:clamp(17px,2vw,22px);line-height:1.55;color:#d8e2dd;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:44px}
+.card{border:1px solid rgba(243,234,216,.18);border-radius:22px;padding:28px;background:linear-gradient(160deg,rgba(255,180,84,.10),rgba(255,255,255,.02))}
+.card h3{font-size:26px;margin-bottom:10px}.card p{line-height:1.55;color:#cfdcd6}
+.hand{font-family:Caveat,cursive;color:#ffe2ae;font-size:30px;transform:rotate(-2deg);display:inline-block}
+footer{padding:70px clamp(20px,7vw,110px);border-top:1px solid rgba(243,234,216,.15);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#b9c8c1}
+@media(max-width:700px){#note-web,#note-film,#note-auto{display:none}.headline{top:13svh}.cta{right:16px;bottom:86px}.drawbtn{left:16px;bottom:86px}.station{bottom:12svh;width:92%}}
+@media(prefers-reduced-motion:reduce){.rec{animation:none}}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <canvas id="room" aria-label="Sahil's studio at night. Move your mouse to look around."></canvas>
+  <div class="shade"></div>
+  <canvas id="draw"></canvas>
+  <nav class="top"><span><span class="rec"></span>CAM 01 · SAHIL STUDIO</span><span>Web / AI Film / Automation</span></nav>
+  <div class="headline" id="headline">
+    <h1>SAHIL</h1>
+    <p>I make websites, AI films &amp; automations that turn attention into clients.</p>
+  </div>
+  <div class="doodle" id="note-web">websites that sell<span class="arrow">↗</span></div>
+  <div class="doodle" id="note-film">AI films<span class="arrow">↙</span></div>
+  <div class="doodle" id="note-auto">automations ↴</div>
+  <div class="doodle" id="hint">move your mouse — look around my studio</div>
+  <div class="station"><b id="station-k">01 · Web Design</b><span id="station-t">The desk where visitors become enquiries.</span></div>
+  <button class="drawbtn" id="drawbtn" type="button">✎ Draw on my site</button>
+  <div class="cta"><a class="ghost" href="#work">View work</a><a href="#contact">Start a project</a></div>
+</header>
+
+<section id="work">
+  <p class="kicker">Selected work</p>
+  <h2>From a doodle,<br>to a scene, to a system.</h2>
+  <p class="lead">Every project starts as a rough sketch. Then it becomes a scene people remember, and a system that follows up while you sleep. <span class="hand">this site is the demo ↓</span></p>
+  <div class="cards">
+    <article class="card"><h3>Web Design</h3><p>Fast, cinematic websites built to convert — not just to look pretty in a screenshot.</p></article>
+    <article class="card"><h3>AI Film</h3><p>Short AI films and reels directed like cinema: camera first, story first, hook in seconds.</p></article>
+    <article class="card"><h3>Automation</h3><p>Lead capture, WhatsApp and email follow-up, and workflows that answer before your competitor does.</p></article>
+  </div>
+</section>
+
+<section id="contact">
+  <p class="kicker">Next scene</p>
+  <h2>Your project is<br>the next scene.</h2>
+  <p class="lead">Tell me what you are building. I will reply with the first sketch of how it could look, move, and sell.</p>
+  <p style="margin-top:34px"><a href="mailto:hello@example.com" style="color:var(--amber);font-size:22px;font-weight:700">hello@example.com</a></p>
+</section>
+<footer><span>© Sahil — Drawn to Life</span><span class="hand">drawn, filmed &amp; automated by hand</span></footer>
+
+<script>
+const TOTAL=121, canvas=document.getElementById('room'), ctx=canvas.getContext('2d');
+const frames=[], stations=[
+ {k:'01 · Web Design',t:'The desk where visitors become enquiries.'},
+ {k:'02 · AI Film',t:'Directed like cinema. Built to stop the scroll.'},
+ {k:'03 · Automation',t:'Systems that follow up while you sleep.'}];
+let target=60,current=60,loaded=0;
+function src(i){return `assets/frames/frame_${String(i+1).padStart(3,'0')}.webp`}
+for(let i=0;i<TOTAL;i++){const im=new Image();im.onload=()=>{loaded++;if(i===60)draw(60)};im.src=src(i);frames.push(im)}
+function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*d;canvas.height=innerHeight*d;draw(Math.round(current))}
+function draw(i){const im=frames[i];if(!im||!im.complete||!im.naturalWidth)return;
+ const s=Math.max(canvas.width/im.naturalWidth,canvas.height/im.naturalHeight);
+ const w=im.naturalWidth*s,h=im.naturalHeight*s;
+ ctx.drawImage(im,(canvas.width-w)/2,(canvas.height-h)/2,w,h)}
+addEventListener('resize',resize);resize();
+const hero=document.getElementById('hero'),headline=document.getElementById('headline');
+function setFromX(x){const r=Math.min(1,Math.max(0,x/innerWidth));target=r*(TOTAL-1);
+ const s=stations[r<.36?0:r<.68?1:2];
+ document.getElementById('station-k').textContent=s.k;
+ document.getElementById('station-t').textContent=s.t;
+ document.getElementById('note-web').style.opacity=r<.45?1:.25;
+ document.getElementById('note-film').style.opacity=r>.45?1:.25;
+ document.getElementById('note-auto').style.opacity=r>.62?1:.25;}
+hero.addEventListener('pointermove',e=>{
+ if(drawOn)return;
+ setFromX(e.clientX);
+ const dy=(e.clientY/innerHeight-.5)*-14,dx=(e.clientX/innerWidth-.5)*-10;
+ headline.style.transform=`translate(${dx}px,${dy}px)`;});
+let idle=setTimeout(auto,3500),dir=1;
+function auto(){const step=()=>{target+=dir*.35;if(target>TOTAL-8||target<8)dir*=-1;setFromX(target/(TOTAL-1)*innerWidth);idle=requestAnimationFrame(step)};step()}
+hero.addEventListener('pointerdown',()=>{cancelAnimationFrame(idle);clearTimeout(idle)});
+(function loop(){current+=(target-current)*.075;draw(Math.round(current));requestAnimationFrame(loop)})();
+// visitor doodle layer
+const dc=document.getElementById('draw'),dctx=dc.getContext('2d'),btn=document.getElementById('drawbtn');
+let drawOn=false,drawing=false,last=null;
+function dresize(){dc.width=innerWidth;dc.height=innerHeight;dctx.lineWidth=3;dctx.lineCap='round';dctx.strokeStyle='#ffe2ae'}
+addEventListener('resize',dresize);dresize();
+btn.onclick=()=>{drawOn=!drawOn;dc.classList.toggle('on',drawOn);btn.textContent=drawOn?'✓ Done drawing':'✎ Draw on my site';if(!drawOn)dctx.clearRect(0,0,dc.width,dc.height)};
+dc.addEventListener('pointerdown',e=>{drawing=true;last=[e.clientX,e.clientY]});
+dc.addEventListener('pointermove',e=>{if(!drawing)return;dctx.beginPath();dctx.moveTo(...last);dctx.lineTo(e.clientX,e.clientY);dctx.stroke();last=[e.clientX,e.clientY]});
+addEventListener('pointerup',()=>drawing=false);
+</script>
+</body>
+</html>
