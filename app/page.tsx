@@ -2,6 +2,7 @@ import Image from "next/image";
 import Compare from "@/components/Compare";
 import HeroRoom from "@/components/HeroRoom";
 import Stills from "@/components/Stills";
+import WorkIndex from "@/components/WorkIndex";
 
 export default function Home() {
   return (
@@ -32,37 +33,15 @@ export default function Home() {
       </header>
 
       <main className="ts-flow" id="main">
-        {/* 2 · Work: this page itself */}
+        {/* 2 · Work index */}
         <section className="piece-2" id="work" aria-labelledby="work-heading">
-          <figure className="work2">
-            <Image
-              src="/frames/frame_061.webp"
-              width={1600}
-              height={900}
-              sizes="(max-width: 760px) 100vw, 83vw"
-              alt="The studio from the chair: editing timeline and node graph on two monitors, warm desk lamp, film camera on a tripod to the right."
-            />
-            <figcaption className="caption">
-              Still from the opening sequence. The room was rehearsed in Blender, finished
-              with AI, and cut into 121 frames so your mouse can turn the head.
-            </figcaption>
-          </figure>
-          <h2 id="work-heading">This page is the first piece of work.</h2>
-          <div className="action2">
-            <p className="lead">
-              No client list yet, so no invented logos. Instead, the evidence is in front
-              of you: the camera move, the drawing layer and the code are all mine to
-              show.
-            </p>
-            <p style={{ marginTop: "1.2rem" }}>
-              <a
-                className="ts-button plain"
-                href="https://github.com/sahiltolani30/Doodle_Portfolio"
-              >
-                Read the code
-              </a>
-            </p>
-          </div>
+          <h2 id="work-heading">Work, by name.</h2>
+          <p className="lead work-lead">
+            One real piece so far: this page. The rest are labelled samples, waiting for
+            real projects — no invented clients, no borrowed logos. Move across a title to
+            see its picture.
+          </p>
+          <WorkIndex />
         </section>
 
         {/* 3 · Moment / decision */}
