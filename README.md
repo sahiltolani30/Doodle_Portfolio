@@ -5,10 +5,31 @@ Hero: chair-POV AI room; mouse left-right turns the head across
 web / AI-film / automation stations. Doodle notes + visitor draw mode.
 
 ## Run locally
-Any static server, e.g. `python3 -m http.server 8000`
-then open http://localhost:8000
+
+Node 20.9+ (see .nvmrc). Then:
+
+```sh
+npm install
+npm run dev
+```
+
+Open http://localhost:3000
+
+Production: `npm run build && npm run start`.
+Deploy: import the repo on Vercel (framework preset: Next.js, no extra
+config needed) or any Node host running the two commands above.
+
+## Stack
+
+Next.js (App Router) + TypeScript strict. Server components by default;
+client components only for the hero scrub, draw layer, comparison slider
+and stills strip. Modern CSS with custom properties (no Tailwind: the
+Taste Skill layout is bespoke grid work, utility classes would fight it).
+Fonts via next/font, images via next/image, hero frames in public/frames
+for canvas scrubbing with immutable cache headers.
 
 ## Workflow (Muse + Agy + Sahil)
+
 - `main` is the clean, working version. Nobody pushes directly to `main`.
 - Muse works on `muse/<topic>` branches, Agy on `agy/<topic>` branches,
   always starting from latest `main`.
@@ -19,9 +40,12 @@ then open http://localhost:8000
   Mac and handles merging into `main`.
 
 ## Status
+
 - 2026-12-19: Hero v1 built from QC-passed 121-frame AI video
-  (1920x1080, 24fps, 5.04s), frames in assets/frames (WebP).
+  (1920x1080, 24fps, 5.04s), frames in public/frames (WebP).
 - 2026-12-19: Complete rebuild with Taste Skill 2.6 (feature layout)
   on muse/taste-rebuild: eight sections, sketch-to-room comparison,
   film stills strip, accessible look-around slider, draw layer.
   Contact links to GitHub only until real email/WhatsApp are added.
+- 2026-12-19: Migrated to Next.js on muse/nextjs-rebuild, preserving the
+  Taste rebuild design, copy and interactions.

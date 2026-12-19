@@ -18,3 +18,9 @@ out/
 
 # Taste Skill local checks
 .taste-skill/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
