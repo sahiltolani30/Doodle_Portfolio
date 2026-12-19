@@ -6,128 +6,806 @@
 <title>SAHIL — Web, AI Film, Automation</title>
 <meta name="description" content="Sahil builds websites, AI films and automations that turn attention into clients.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Caveat:wght@600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Caveat:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#f3ead8;--amber:#ffb454;--teal:#0b2229}
-*{margin:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:#06161b;color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden}
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#06161b}
-#room{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,14,18,.62),transparent 34%,transparent 62%,rgba(3,14,18,.72));pointer-events:none}
-.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,54px);font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;z-index:5}
-.rec{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4545;margin-right:8px;animation:blink 1.6s infinite}
-@keyframes blink{50%{opacity:.25}}
-.headline{position:absolute;top:11svh;left:0;right:0;text-align:center;z-index:4;pointer-events:none;padding:0 16px}
-.headline h1{font-size:clamp(64px,13vw,190px);line-height:.9;font-weight:900;letter-spacing:.02em;text-shadow:0 8px 44px rgba(0,0,0,.55)}
-.headline p{margin-top:14px;font-size:clamp(15px,2vw,21px);font-weight:500;color:#ffe9c4;text-shadow:0 2px 18px #000}
-.doodle{position:absolute;z-index:4;font-family:Caveat,cursive;color:#ffe2ae;text-shadow:0 2px 12px #000;pointer-events:none;transition:opacity .35s}
-.doodle .arrow{display:block;font-size:34px;line-height:.7;transform:rotate(18deg)}
-#note-web{left:6vw;bottom:24svh;font-size:30px;transform:rotate(-5deg)}
-#note-film{right:7vw;bottom:30svh;font-size:30px;transform:rotate(4deg);text-align:right}
-#note-auto{right:12vw;top:30svh;font-size:28px;transform:rotate(-3deg)}
-#hint{left:50%;bottom:15svh;transform:translateX(-50%) rotate(-2deg);font-size:29px;white-space:nowrap}
-.station{position:absolute;left:50%;bottom:7.5svh;transform:translateX(-50%);z-index:5;text-align:center;pointer-events:none}
-.station b{display:block;font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
-.station span{font-size:15px;color:#fff3df;text-shadow:0 2px 14px #000}
-.cta{position:absolute;right:clamp(18px,4vw,54px);bottom:26px;z-index:6;display:flex;gap:10px}
-.cta a,.drawbtn{font:700 14px Archivo,sans-serif;color:#10222a;background:var(--amber);border:0;border-radius:999px;padding:13px 20px;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.cta a.ghost{background:rgba(6,22,27,.55);color:var(--ink);border:1px solid rgba(243,234,216,.55);backdrop-filter:blur(8px)}
-.drawbtn{position:absolute;left:clamp(18px,4vw,54px);bottom:26px;z-index:7;background:rgba(6,22,27,.55);color:var(--ink);border:1px solid rgba(243,234,216,.55);backdrop-filter:blur(8px)}
-#draw{position:absolute;inset:0;z-index:6;touch-action:none;pointer-events:none}
-#draw.on{pointer-events:auto;cursor:crosshair}
-section{padding:110px clamp(20px,7vw,110px);max-width:1280px;margin:auto}
-.kicker{font-family:"Space Mono",monospace;color:var(--amber);letter-spacing:.22em;text-transform:uppercase;font-size:12px}
-h2{font-size:clamp(38px,6vw,76px);line-height:1.02;margin:16px 0 22px}
-.lead{font-size:clamp(17px,2vw,22px);line-height:1.55;color:#d8e2dd;max-width:760px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:44px}
-.card{border:1px solid rgba(243,234,216,.18);border-radius:22px;padding:28px;background:linear-gradient(160deg,rgba(255,180,84,.10),rgba(255,255,255,.02))}
-.card h3{font-size:26px;margin-bottom:10px}.card p{line-height:1.55;color:#cfdcd6}
-.hand{font-family:Caveat,cursive;color:#ffe2ae;font-size:30px;transform:rotate(-2deg);display:inline-block}
-footer{padding:70px clamp(20px,7vw,110px);border-top:1px solid rgba(243,234,216,.15);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#b9c8c1}
-@media(max-width:700px){#note-web,#note-film,#note-auto{display:none}.headline{top:13svh}.cta{right:16px;bottom:86px}.drawbtn{left:16px;bottom:86px}.station{bottom:12svh;width:92%}}
-@media(prefers-reduced-motion:reduce){.rec{animation:none}}
+:root {
+  --ink: #f3ead8;
+  --amber: #ffb454;
+  --cyan: #5ce1e6;
+  --teal: #06161b;
+  --glass: rgba(6, 22, 27, 0.58);
+  --border: rgba(243, 234, 216, 0.2);
+}
+* { margin: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--teal);
+  color: var(--ink);
+  font-family: Archivo, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+/* ---------- Full-Screen 2.5D WebGL Hero ---------- */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: #06161b;
+  perspective: 1200px;
+}
+#room-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(3, 12, 16, 0.72) 100%),
+    linear-gradient(180deg, rgba(3, 14, 18, 0.68), transparent 30%, transparent 64%, rgba(6, 22, 27, 0.94));
+  pointer-events: none;
+  z-index: 2;
+}
+#draw {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  touch-action: none;
+  pointer-events: none;
+}
+#draw.on { pointer-events: auto; cursor: crosshair; }
+
+/* Top Telemetry Bar */
+.top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 20px clamp(16px, 4vw, 52px);
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  z-index: 7;
+  pointer-events: none;
+}
+.top > * { pointer-events: auto; }
+.rec {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #ff4545;
+  box-shadow: 0 0 10px #ff4545;
+  margin-right: 8px;
+  animation: blink 1.6s infinite;
+}
+@keyframes blink { 50% { opacity: 0.25; } }
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.shader-pill {
+  font: 700 11px "Space Mono", monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.shader-pill[aria-pressed="true"] {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: rgba(92, 225, 230, 0.14);
+}
+
+/* 2.5D Parallax Foreground Layer */
+.depth-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.headline {
+  position: absolute;
+  top: 11svh;
+  left: 0; right: 0;
+  text-align: center;
+  padding: 0 18px;
+  transform: translateZ(40px);
+}
+.headline h1 {
+  font-size: clamp(60px, 13vw, 184px);
+  line-height: 0.9;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-shadow: 0 14px 50px rgba(0, 0, 0, 0.65);
+}
+.headline p {
+  margin-top: 14px;
+  font-size: clamp(15px, 2vw, 21px);
+  font-weight: 500;
+  color: #ffe9c4;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+}
+
+/* Handwritten 2.5D Doodle Notes */
+.doodle {
+  position: absolute;
+  font-family: Caveat, cursive;
+  color: #ffe2ae;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95);
+  transition: opacity 0.35s;
+}
+.doodle .arrow { display: block; font-size: 34px; line-height: 0.7; transform: rotate(18deg); }
+#note-web  { left: 6vw;  bottom: 24svh; font-size: 30px; transform: translateZ(65px) rotate(-5deg); }
+#note-film { right: 7vw; bottom: 30svh; font-size: 30px; transform: translateZ(65px) rotate(4deg); text-align: right; }
+#note-auto { right: 11vw; top: 30svh;   font-size: 28px; transform: translateZ(55px) rotate(-3deg); }
+#hint {
+  left: 50%;
+  bottom: 16.5svh;
+  transform: translateX(-50%) translateZ(30px) rotate(-2deg);
+  font-size: 28px;
+  white-space: nowrap;
+}
+
+/* Station Readout + Bottom Controls */
+.station {
+  position: absolute;
+  left: 50%;
+  bottom: 8.2svh;
+  transform: translateX(-50%);
+  z-index: 5;
+  text-align: center;
+  pointer-events: none;
+  width: min(92vw, 520px);
+}
+.station b {
+  display: block;
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.station span {
+  font-size: 15px;
+  color: #fff3df;
+  text-shadow: 0 2px 14px #000;
+}
+
+.drawbtn {
+  position: absolute;
+  left: clamp(16px, 4vw, 52px);
+  bottom: 24px;
+  z-index: 8;
+  font: 700 14px Archivo, sans-serif;
+  color: var(--ink);
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 12px 18px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: background 0.2s, border-color 0.2s;
+}
+.drawbtn[aria-pressed="true"] {
+  background: #ff5c35;
+  border-color: #ff5c35;
+  color: #fff;
+}
+
+.cta {
+  position: absolute;
+  right: clamp(16px, 4vw, 52px);
+  bottom: 24px;
+  z-index: 8;
+  display: flex;
+  gap: 10px;
+}
+.cta a {
+  font: 700 14px Archivo, sans-serif;
+  color: #10222a;
+  background: var(--amber);
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 20px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s, background 0.2s;
+}
+.cta a:hover { transform: translateY(-2px); background: #ffc475; }
+.cta a.ghost {
+  background: var(--glass);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+}
+.cta a.ghost:hover { background: rgba(243, 234, 216, 0.12); }
+
+/* ---------- Below the Fold Sections ---------- */
+section {
+  padding: clamp(72px, 9vw, 115px) clamp(20px, 7vw, 110px);
+  max-width: 1280px;
+  margin: auto;
+}
+.kicker {
+  font-family: "Space Mono", monospace;
+  color: var(--amber);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+h2 {
+  font-size: clamp(36px, 6vw, 72px);
+  line-height: 1.02;
+  margin: 14px 0 20px;
+}
+.lead {
+  font-size: clamp(17px, 2vw, 22px);
+  line-height: 1.55;
+  color: #d8e2dd;
+  max-width: 760px;
+}
+.hand {
+  font-family: Caveat, cursive;
+  color: #ffe2ae;
+  font-size: 30px;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+
+/* 3D Tilt Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 44px;
+  perspective: 1100px;
+}
+.card {
+  position: relative;
+  border: 1px solid rgba(243, 234, 216, 0.18);
+  border-radius: 22px;
+  padding: 28px;
+  background: linear-gradient(160deg, rgba(255, 180, 84, 0.1), rgba(255, 255, 255, 0.02));
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out, border-color 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(92, 225, 230, 0.16), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+.card:hover::before { opacity: 1; }
+.card:hover {
+  border-color: rgba(255, 180, 84, 0.45);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+}
+.card-tag {
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--cyan);
+  display: block;
+  margin-bottom: 10px;
+}
+.card h3 { font-size: 26px; margin-bottom: 10px; transform: translateZ(18px); }
+.card p { line-height: 1.55; color: #cfdcd6; }
+
+/* Interactive Automation Flow Simulator */
+.flow-box {
+  margin-top: 48px;
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: 22px;
+  border: 1px solid rgba(92, 225, 230, 0.22);
+  background: radial-gradient(circle at top right, rgba(92, 225, 230, 0.08), rgba(255, 255, 255, 0.02));
+}
+.flow-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.flow-btn {
+  font: 700 13px "Space Mono", monospace;
+  letter-spacing: 0.06em;
+  color: #10222a;
+  background: var(--amber);
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+.flow-node {
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(6, 22, 27, 0.85);
+  border: 1px solid rgba(243, 234, 216, 0.16);
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+.flow-node.lit {
+  border-color: var(--amber);
+  box-shadow: 0 0 24px rgba(255, 180, 84, 0.28);
+  transform: translateY(-3px);
+}
+.flow-node small {
+  font-family: "Space Mono", monospace;
+  font-size: 10px;
+  color: var(--cyan);
+  display: block;
+}
+.flow-node strong { display: block; margin-top: 6px; font-size: 16px; }
+.flow-node span { display: block; margin-top: 4px; font-size: 13px; color: #b9c8c1; }
+
+footer {
+  padding: 56px clamp(20px, 7vw, 110px);
+  border-top: 1px solid rgba(243, 234, 216, 0.15);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: #b9c8c1;
+}
+
+@media (max-width: 760px) {
+  .top-sub { display: none; }
+  #note-web, #note-film, #note-auto { display: none; }
+  .headline { top: 13svh; }
+  #hint { bottom: 23svh; font-size: 22px; }
+  .station { bottom: 14.5svh; }
+  .drawbtn { left: 16px; bottom: 22px; padding: 10px 14px; font-size: 13px; }
+  .cta { right: 16px; bottom: 22px; gap: 8px; }
+  .cta a { padding: 10px 14px; font-size: 13px; }
+  .flow-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rec { animation: none; }
+  .card, .flow-node { transition: none; }
+}
 </style>
 </head>
 <body>
+
 <header class="hero" id="hero">
-  <canvas id="room" aria-label="Sahil's studio at night. Move your mouse to look around."></canvas>
+  <canvas id="room-gl" aria-label="Sahil's studio at night. Move your mouse to look around in 2.5D."></canvas>
   <div class="shade"></div>
-  <canvas id="draw"></canvas>
-  <nav class="top"><span><span class="rec"></span>CAM 01 · SAHIL STUDIO</span><span>Web / AI Film / Automation</span></nav>
-  <div class="headline" id="headline">
-    <h1>SAHIL</h1>
-    <p>I make websites, AI films &amp; automations that turn attention into clients.</p>
+  <canvas id="draw" aria-hidden="true"></canvas>
+
+  <nav class="top" aria-label="Studio controls">
+    <span><span class="rec"></span>CAM 01 · SAHIL STUDIO</span>
+    <div class="top-right">
+      <span class="top-sub">Web / AI Film / Automation</span>
+      <button class="shader-pill" id="shader-toggle" type="button" aria-pressed="false">✦ Blueprint Lens: Off</button>
+    </div>
+  </nav>
+
+  <div class="depth-stage" id="depth-stage">
+    <div class="headline">
+      <h1>SAHIL</h1>
+      <p>I make websites, AI films &amp; automations that turn attention into clients.</p>
+    </div>
+    <div class="doodle" id="note-web">websites that sell<span class="arrow">↗</span></div>
+    <div class="doodle" id="note-film">AI films<span class="arrow">↙</span></div>
+    <div class="doodle" id="note-auto">automations ↴</div>
+    <div class="doodle" id="hint">move your mouse — look around my studio</div>
   </div>
-  <div class="doodle" id="note-web">websites that sell<span class="arrow">↗</span></div>
-  <div class="doodle" id="note-film">AI films<span class="arrow">↙</span></div>
-  <div class="doodle" id="note-auto">automations ↴</div>
-  <div class="doodle" id="hint">move your mouse — look around my studio</div>
-  <div class="station"><b id="station-k">01 · Web Design</b><span id="station-t">The desk where visitors become enquiries.</span></div>
-  <button class="drawbtn" id="drawbtn" type="button">✎ Draw on my site</button>
-  <div class="cta"><a class="ghost" href="#work">View work</a><a href="#contact">Start a project</a></div>
+
+  <div class="station" aria-live="polite">
+    <b id="station-k">01 · Web Design</b>
+    <span id="station-t">The desk where visitors become enquiries.</span>
+  </div>
+
+  <button class="drawbtn" id="drawbtn" type="button" aria-pressed="false">✎ Draw on my site</button>
+  <div class="cta">
+    <a class="ghost" href="#work">View work</a>
+    <a href="#contact">Start a project</a>
+  </div>
 </header>
 
-<section id="work">
-  <p class="kicker">Selected work</p>
-  <h2>From a doodle,<br>to a scene, to a system.</h2>
-  <p class="lead">Every project starts as a rough sketch. Then it becomes a scene people remember, and a system that follows up while you sleep. <span class="hand">this site is the demo ↓</span></p>
-  <div class="cards">
-    <article class="card"><h3>Web Design</h3><p>Fast, cinematic websites built to convert — not just to look pretty in a screenshot.</p></article>
-    <article class="card"><h3>AI Film</h3><p>Short AI films and reels directed like cinema: camera first, story first, hook in seconds.</p></article>
-    <article class="card"><h3>Automation</h3><p>Lead capture, WhatsApp and email follow-up, and workflows that answer before your competitor does.</p></article>
-  </div>
-</section>
+<main>
+  <section id="work">
+    <p class="kicker">Selected work</p>
+    <h2>From a doodle,<br>to a scene, to a system.</h2>
+    <p class="lead">Every project starts as a rough sketch. Then it becomes a scene people remember, and a system that follows up while you sleep. <span class="hand">this site is the demo ↓</span></p>
 
-<section id="contact">
-  <p class="kicker">Next scene</p>
-  <h2>Your project is<br>the next scene.</h2>
-  <p class="lead">Tell me what you are building. I will reply with the first sketch of how it could look, move, and sell.</p>
-  <p style="margin-top:34px"><a href="mailto:hello@example.com" style="color:var(--amber);font-size:22px;font-weight:700">hello@example.com</a></p>
-</section>
-<footer><span>© Sahil — Drawn to Life</span><span class="hand">drawn, filmed &amp; automated by hand</span></footer>
+    <div class="cards">
+      <article class="card">
+        <span class="card-tag">01 · WEB DESIGN</span>
+        <h3>Interactive Web</h3>
+        <p>Fast, cinematic websites with real depth and shaders — built to convert, not just sit flat in a screenshot.</p>
+      </article>
+      <article class="card">
+        <span class="card-tag">02 · AI FILM</span>
+        <h3>Directed AI Video</h3>
+        <p>Short AI films and reels directed like cinema: 3D camera first, story first, hook in seconds.</p>
+      </article>
+      <article class="card">
+        <span class="card-tag">03 · AUTOMATION</span>
+        <h3>Follow-up Systems</h3>
+        <p>Lead capture, WhatsApp and email triage, and workflows that reply before your competitor does.</p>
+      </article>
+    </div>
+
+    <div class="flow-box">
+      <div class="flow-head">
+        <div>
+          <p class="kicker" style="margin-bottom:6px">Behind the desk</p>
+          <strong style="font-size:22px">Live Enquiry Pipeline</strong>
+        </div>
+        <button class="flow-btn" id="run-flow" type="button">Trigger flow ▶</button>
+      </div>
+      <div class="flow-grid" id="flow-grid">
+        <div class="flow-node"><small>01 · TRIGGER</small><strong>Visitor Brief</strong><span>Project details submitted</span></div>
+        <div class="flow-node"><small>02 · AI TRIAGE</small><strong>Scope Parser</strong><span>Tags web / film / automation</span></div>
+        <div class="flow-node"><small>03 · SKETCH</small><strong>Reply Draft</strong><span>Prepares first concept note</span></div>
+        <div class="flow-node"><small>04 · PING</small><strong>WhatsApp / Mail</strong><span>Instant alert to Sahil</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <p class="kicker">Next scene</p>
+    <h2>Your project is<br>the next scene.</h2>
+    <p class="lead">Tell me what you are building. I will reply with the first sketch of how it could look, move, and sell.</p>
+    <p style="margin-top:30px">
+      <a href="https://github.com/sahiltolani30" target="_blank" rel="noreferrer"
+         style="color:var(--amber);font-size:20px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--amber);padding-bottom:4px">
+        Message me on GitHub →
+      </a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <span>© Sahil — Drawn to Life</span>
+  <span class="hand">drawn, filmed &amp; automated by hand</span>
+</footer>
 
 <script>
-const TOTAL=121, canvas=document.getElementById('room'), ctx=canvas.getContext('2d');
-const frames=[], stations=[
- {k:'01 · Web Design',t:'The desk where visitors become enquiries.'},
- {k:'02 · AI Film',t:'Directed like cinema. Built to stop the scroll.'},
- {k:'03 · Automation',t:'Systems that follow up while you sleep.'}];
-let target=60,current=60,loaded=0;
-function src(i){return `assets/frames/frame_${String(i+1).padStart(3,'0')}.webp`}
-for(let i=0;i<TOTAL;i++){const im=new Image();im.onload=()=>{loaded++;if(i===60)draw(60)};im.src=src(i);frames.push(im)}
-function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*d;canvas.height=innerHeight*d;draw(Math.round(current))}
-function draw(i){const im=frames[i];if(!im||!im.complete||!im.naturalWidth)return;
- const s=Math.max(canvas.width/im.naturalWidth,canvas.height/im.naturalHeight);
- const w=im.naturalWidth*s,h=im.naturalHeight*s;
- ctx.drawImage(im,(canvas.width-w)/2,(canvas.height-h)/2,w,h)}
-addEventListener('resize',resize);resize();
-const hero=document.getElementById('hero'),headline=document.getElementById('headline');
-function setFromX(x){const r=Math.min(1,Math.max(0,x/innerWidth));target=r*(TOTAL-1);
- const s=stations[r<.36?0:r<.68?1:2];
- document.getElementById('station-k').textContent=s.k;
- document.getElementById('station-t').textContent=s.t;
- document.getElementById('note-web').style.opacity=r<.45?1:.25;
- document.getElementById('note-film').style.opacity=r>.45?1:.25;
- document.getElementById('note-auto').style.opacity=r>.62?1:.25;}
-hero.addEventListener('pointermove',e=>{
- if(drawOn)return;
- setFromX(e.clientX);
- const dy=(e.clientY/innerHeight-.5)*-14,dx=(e.clientX/innerWidth-.5)*-10;
- headline.style.transform=`translate(${dx}px,${dy}px)`;});
-let idle=setTimeout(auto,3500),dir=1;
-function auto(){const step=()=>{target+=dir*.35;if(target>TOTAL-8||target<8)dir*=-1;setFromX(target/(TOTAL-1)*innerWidth);idle=requestAnimationFrame(step)};step()}
-hero.addEventListener('pointerdown',()=>{cancelAnimationFrame(idle);clearTimeout(idle)});
-(function loop(){current+=(target-current)*.075;draw(Math.round(current));requestAnimationFrame(loop)})();
-// visitor doodle layer
-const dc=document.getElementById('draw'),dctx=dc.getContext('2d'),btn=document.getElementById('drawbtn');
-let drawOn=false,drawing=false,last=null;
-function dresize(){dc.width=innerWidth;dc.height=innerHeight;dctx.lineWidth=3;dctx.lineCap='round';dctx.strokeStyle='#ffe2ae'}
-addEventListener('resize',dresize);dresize();
-btn.onclick=()=>{drawOn=!drawOn;dc.classList.toggle('on',drawOn);btn.textContent=drawOn?'✓ Done drawing':'✎ Draw on my site';if(!drawOn)dctx.clearRect(0,0,dc.width,dc.height)};
-dc.addEventListener('pointerdown',e=>{drawing=true;last=[e.clientX,e.clientY]});
-dc.addEventListener('pointermove',e=>{if(!drawing)return;dctx.beginPath();dctx.moveTo(...last);dctx.lineTo(e.clientX,e.clientY);dctx.stroke();last=[e.clientX,e.clientY]});
-addEventListener('pointerup',()=>drawing=false);
+(function () {
+  "use strict";
+
+  const TOTAL = 121;
+  const hero = document.getElementById("hero");
+  const glCanvas = document.getElementById("room-gl");
+  const depthStage = document.getElementById("depth-stage");
+  const shaderToggle = document.getElementById("shader-toggle");
+
+  const stations = [
+    { k: "01 · Web Design",  t: "The desk where visitors become enquiries." },
+    { k: "02 · AI Film",     t: "Directed like cinema. Built to stop the scroll." },
+    { k: "03 · Automation",  t: "Systems that follow up while you sleep." }
+  ];
+
+  // ---------- WebGL 2.5D + Shader Pipeline ----------
+  const gl = glCanvas.getContext("webgl", { alpha: false, antialias: true, powerPreference: "high-performance" });
+
+  const vsSource = `
+    attribute vec2 a_pos;
+    varying vec2 v_uv;
+    void main() {
+      v_uv = a_pos * 0.5 + 0.5;
+      gl_Position = vec4(a_pos, 0.0, 1.0);
+    }
+  `;
+
+  const fsSource = `
+    precision highp float;
+    varying vec2 v_uv;
+    uniform sampler2D u_texA;
+    uniform sampler2D u_texB;
+    uniform float u_mix;
+    uniform vec2 u_res;
+    uniform vec2 u_imgRes;
+    uniform vec2 u_mouse;
+    uniform vec2 u_pointerUV;
+    uniform float u_vel;
+    uniform float u_time;
+    uniform float u_blueprint;
+
+    // Cover-fit UV calculation
+    vec2 coverUV(vec2 uv) {
+      float screenAspect = u_res.x / max(u_res.y, 1.0);
+      float imgAspect = u_imgRes.x / max(u_imgRes.y, 1.0);
+      vec2 s = vec2(1.0);
+      if (screenAspect > imgAspect) {
+        s.y = imgAspect / screenAspect;
+      } else {
+        s.x = screenAspect / imgAspect;
+      }
+      return (uv - 0.5) * s + 0.5;
+    }
+
+    vec3 sampleBlended(vec2 uv) {
+      vec3 a = texture2D(u_texA, uv).rgb;
+      vec3 b = texture2D(u_texB, uv).rgb;
+      return mix(a, b, u_mix);
+    }
+
+    void main() {
+      vec2 baseUV = coverUV(v_uv);
+
+      // 2.5D radial depth-parallax warp: edges shift slightly more than center
+      vec2 centered = baseUV - 0.5;
+      float edgeDepth = smoothstep(0.0, 0.85, length(centered));
+      vec2 parallax = u_mouse * (0.014 + 0.022 * edgeDepth);
+      // Slight subtle zoom-in so parallax never exposes edges
+      vec2 uv = (baseUV - 0.5) * 0.94 + 0.5 + parallax;
+      uv = clamp(uv, 0.002, 0.998);
+
+      // Velocity-driven chromatic aberration
+      float ca = min(0.0055, abs(u_vel) * 0.0032);
+      vec3 col;
+      col.r = sampleBlended(uv + vec2(ca, 0.0)).r;
+      col.g = sampleBlended(uv).g;
+      col.b = sampleBlended(uv - vec2(ca, 0.0)).b;
+
+      // Sobel edge detection for interactive Blueprint Lens aura
+      vec2 px = 1.6 / u_res;
+      float l1 = dot(sampleBlended(uv + vec2(-px.x, -px.y)), vec3(0.299, 0.587, 0.114));
+      float l2 = dot(sampleBlended(uv + vec2( px.x, -px.y)), vec3(0.299, 0.587, 0.114));
+      float l3 = dot(sampleBlended(uv + vec2(-px.x,  px.y)), vec3(0.299, 0.587, 0.114));
+      float l4 = dot(sampleBlended(uv + vec2( px.x,  px.y)), vec3(0.299, 0.587, 0.114));
+      float edge = clamp((abs(l1 - l4) + abs(l2 - l3)) * 4.2, 0.0, 1.0);
+
+      // Cursor aura + Blueprint mode
+      float dist = distance(v_uv * vec2(u_res.x / u_res.y, 1.0), u_pointerUV * vec2(u_res.x / u_res.y, 1.0));
+      float aura = smoothstep(0.28, 0.02, dist) * 0.45;
+      float wireMask = max(u_blueprint, aura);
+
+      vec3 blueprintCol = vec3(0.03, 0.10, 0.13) + vec3(0.36, 0.88, 0.90) * edge * 1.15;
+      col = mix(col, blueprintCol, wireMask * (0.28 + 0.72 * edge));
+
+      // Subtle cinema film grain
+      float grain = fract(sin(dot(v_uv * u_time, vec2(12.9898, 78.233))) * 43758.5453);
+      col += (grain - 0.5) * 0.024;
+
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+
+  let program, locs = {};
+  const textures = new Array(TOTAL).fill(null);
+  let imgW = 1920, imgH = 1080;
+
+  if (gl) {
+    program = gl.createProgram();
+    gl.attachShader(program, compile(gl.VERTEX_SHADER, vsSource));
+    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fsSource));
+    gl.linkProgram(program);
+    gl.useProgram(program);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(program, "a_pos");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+    ["u_texA", "u_texB", "u_mix", "u_res", "u_imgRes", "u_mouse", "u_pointerUV", "u_vel", "u_time", "u_blueprint"]
+      .forEach(n => { locs[n] = gl.getUniformLocation(program, n); });
+    gl.uniform1i(locs.u_texA, 0);
+    gl.uniform1i(locs.u_texB, 1);
+  }
+
+  function createTex(img) {
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    return tex;
+  }
+
+  // Preload all 121 frames (priority load middle frame 61 first)
+  function frameUrl(i) { return `assets/frames/frame_${String(i + 1).padStart(3, "0")}.webp`; }
+  function loadFrame(i) {
+    const im = new Image();
+    im.onload = () => {
+      imgW = im.naturalWidth || 1920;
+      imgH = im.naturalHeight || 1080;
+      if (gl) textures[i] = createTex(im);
+    };
+    im.src = frameUrl(i);
+  }
+  loadFrame(60);
+  for (let i = 0; i < TOTAL; i++) {
+    if (i !== 60) loadFrame(i);
+  }
+
+  // Resize WebGL canvas
+  function resizeGL() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    glCanvas.width = Math.floor(hero.clientWidth * dpr);
+    glCanvas.height = Math.floor(hero.clientHeight * dpr);
+    if (gl) gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+  }
+  window.addEventListener("resize", resizeGL);
+  resizeGL();
+
+  // Interactive State
+  let targetFrame = 60, currentFrame = 60;
+  let mouseX = 0, mouseY = 0, smoothMX = 0, smoothMY = 0;
+  let ptrU = 0.5, ptrV = 0.5;
+  let blueprintAmt = 0, blueprintTarget = 0;
+  let autoDir = 1, autoActive = true;
+
+  function updateStation(ratio) {
+    const s = stations[ratio < 0.36 ? 0 : ratio < 0.68 ? 1 : 2];
+    document.getElementById("station-k").textContent = s.k;
+    document.getElementById("station-t").textContent = s.t;
+    document.getElementById("note-web").style.opacity  = ratio < 0.48 ? "1" : "0.24";
+    document.getElementById("note-film").style.opacity = ratio > 0.35 && ratio < 0.78 ? "1" : "0.24";
+    document.getElementById("note-auto").style.opacity = ratio > 0.60 ? "1" : "0.24";
+  }
+
+  hero.addEventListener("pointermove", (e) => {
+    if (drawOn) return;
+    autoActive = false;
+    const rect = hero.getBoundingClientRect();
+    const rx = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    const ry = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+    targetFrame = rx * (TOTAL - 1);
+    mouseX = (rx - 0.5) * 2;
+    mouseY = (ry - 0.5) * 2;
+    ptrU = rx;
+    ptrV = 1.0 - ry;
+    updateStation(rx);
+  });
+
+  shaderToggle.addEventListener("click", () => {
+    const on = shaderToggle.getAttribute("aria-pressed") === "true";
+    shaderToggle.setAttribute("aria-pressed", String(!on));
+    shaderToggle.textContent = !on ? "✦ Blueprint Lens: On" : "✦ Blueprint Lens: Off";
+    blueprintTarget = !on ? 1 : 0;
+  });
+
+  // Render Loop
+  let startTime = performance.now();
+  function render(now) {
+    requestAnimationFrame(render);
+    const t = (now - startTime) * 0.001;
+
+    if (autoActive) {
+      targetFrame += autoDir * 0.22;
+      if (targetFrame > TOTAL - 10 || targetFrame < 10) autoDir *= -1;
+      const r = targetFrame / (TOTAL - 1);
+      mouseX = (r - 0.5) * 0.9;
+      mouseY = Math.sin(t * 0.6) * 0.15;
+      updateStation(r);
+    }
+
+    const prev = currentFrame;
+    currentFrame += (targetFrame - currentFrame) * 0.09;
+    const vel = currentFrame - prev;
+    smoothMX += (mouseX - smoothMX) * 0.08;
+    smoothMY += (mouseY - smoothMY) * 0.08;
+    blueprintAmt += (blueprintTarget - blueprintAmt) * 0.1;
+
+    // 2.5D CSS Perspective Tilt on foreground typography + doodle notes
+    depthStage.style.transform =
+      `rotateY(${smoothMX * 4.5}deg) rotateX(${-smoothMY * 3.2}deg)`;
+
+    if (!gl) return;
+    const idxA = Math.max(0, Math.min(TOTAL - 1, Math.floor(currentFrame)));
+    const idxB = Math.max(0, Math.min(TOTAL - 1, Math.ceil(currentFrame)));
+    const texA = textures[idxA] || textures[60];
+    const texB = textures[idxB] || texA;
+    if (!texA) return;
+
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, texA);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, texB);
+
+    gl.uniform1f(locs.u_mix, currentFrame - idxA);
+    gl.uniform2f(locs.u_res, glCanvas.width, glCanvas.height);
+    gl.uniform2f(locs.u_imgRes, imgW, imgH);
+    gl.uniform2f(locs.u_mouse, smoothMX, smoothMY);
+    gl.uniform2f(locs.u_pointerUV, ptrU, ptrV);
+    gl.uniform1f(locs.u_vel, vel);
+    gl.uniform1f(locs.u_time, t);
+    gl.uniform1f(locs.u_blueprint, blueprintAmt);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  requestAnimationFrame(render);
+
+  // ---------- Freehand Draw Mode ----------
+  const drawCanvas = document.getElementById("draw");
+  const dCtx = drawCanvas.getContext("2d");
+  const drawBtn = document.getElementById("drawbtn");
+  let drawOn = false, drawing = false, lastPt = null;
+
+  function sizeDraw() {
+    drawCanvas.width = hero.clientWidth;
+    drawCanvas.height = hero.clientHeight;
+  }
+  window.addEventListener("resize", sizeDraw);
+  sizeDraw();
+
+  drawBtn.addEventListener("click", () => {
+    drawOn = !drawOn;
+    drawBtn.setAttribute("aria-pressed", String(drawOn));
+    drawCanvas.classList.toggle("on", drawOn);
+    drawBtn.textContent = drawOn ? "✕ Exit draw mode" : "✎ Draw on my site";
+  });
+  drawCanvas.addEventListener("pointerdown", (e) => { drawing = true; lastPt = [e.offsetX, e.offsetY]; });
+  drawCanvas.addEventListener("pointermove", (e) => {
+    if (!drawing || !lastPt) return;
+    dCtx.strokeStyle = "#ffb454";
+    dCtx.lineWidth = 3;
+    dCtx.lineCap = "round";
+    dCtx.beginPath();
+    dCtx.moveTo(lastPt[0], lastPt[1]);
+    dCtx.lineTo(e.offsetX, e.offsetY);
+    dCtx.stroke();
+    lastPt = [e.offsetX, e.offsetY];
+  });
+  window.addEventListener("pointerup", () => { drawing = false; lastPt = null; });
+
+  // ---------- 3D Card Mouse Tilt ----------
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--mx", `${x * 100}%`);
+      card.style.setProperty("--my", `${y * 100}%`);
+      card.style.transform = `rotateX(${(0.5 - y) * 8}deg) rotateY(${(x - 0.5) * 10}deg)`;
+    });
+    card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+  });
+
+  // ---------- Live Automation Flow Simulator ----------
+  const flowNodes = [...document.querySelectorAll("#flow-grid .flow-node")];
+  document.getElementById("run-flow").addEventListener("click", () => {
+    flowNodes.forEach(n => n.classList.remove("lit"));
+    flowNodes.forEach((n, idx) => setTimeout(() => n.classList.add("lit"), idx * 300));
+  });
+})();
 </script>
 </body>
 </html>
