@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AutomationDemo from "@/components/AutomationDemo";
 import Compare from "@/components/Compare";
 import HeroRoom from "@/components/HeroRoom";
 import Stills from "@/components/Stills";
@@ -15,6 +16,7 @@ export default function Home() {
           </a>
           <a href="#work">Work</a>
           <a href="#stations">What I make</a>
+          <a href="#automation">Automation</a>
           <a href="#process">Process</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -93,6 +95,17 @@ export default function Home() {
               </p>
             </li>
           </ul>
+        </section>
+
+        {/* 4b · Automation demo */}
+        <section className="piece-auto" id="automation" aria-labelledby="automation-heading">
+          <h2 id="automation-heading">Watch an enquiry look after itself.</h2>
+          <p className="lead auto-lead">
+            This is the third station, drawn the way it starts: boxes and arrows on
+            paper. Press play and the sketch lights up, one step at a time — the same
+            path a real enquiry would take through a system I build for you.
+          </p>
+          <AutomationDemo />
         </section>
 
         {/* 5 · Process: sketch to room */}

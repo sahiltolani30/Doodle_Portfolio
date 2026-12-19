@@ -790,3 +790,155 @@ html[data-intro="skip"] .doodle-opening {
     transform: none;
   }
 }
+
+/* ---------- Automation demo: doodled flowchart that lights up ---------- */
+.piece-auto {
+  margin-top: clamp(3.5rem, 8vw, 8rem);
+  align-items: start;
+  grid-template-areas: "heading heading heading heading . ." ". lead lead lead . ." "demo demo demo demo demo demo";
+}
+.piece-auto h2 {
+  grid-area: heading;
+}
+.piece-auto .auto-lead {
+  grid-area: lead;
+}
+.auto-demo {
+  grid-area: demo;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  padding: clamp(1.4rem, 3.5vw, 3rem);
+}
+.auto-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.6rem, 3.4vw, 3.2rem);
+}
+.auto-step {
+  position: relative;
+  border: 2px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  padding: 1.5rem 1.3rem 1.3rem;
+  opacity: 0.45;
+  transition:
+    opacity 450ms ease,
+    border-color 450ms ease,
+    background 450ms ease,
+    transform 450ms ease;
+}
+.auto-step:nth-child(odd) {
+  transform: rotate(-0.6deg);
+}
+.auto-step:nth-child(even) {
+  transform: rotate(0.6deg) translateY(0.9rem);
+}
+.auto-step[data-lit] {
+  opacity: 1;
+  border-style: solid;
+  border-color: var(--ink);
+  background: #fffaf0;
+}
+.auto-step[data-current] {
+  border-color: var(--pencil);
+  box-shadow: 0 0 0 2px var(--pencil) inset;
+}
+.auto-step h3 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display), sans-serif;
+  font-stretch: 78%;
+  font-weight: 610;
+  font-size: clamp(1.35rem, 2.1vw, 1.9rem);
+  line-height: 1.12;
+}
+.auto-step p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+.auto-note {
+  position: absolute;
+  top: -1.15rem;
+  left: 0.9rem;
+  transform: rotate(-3deg);
+  font-size: 1.35rem;
+  background: var(--paper);
+  padding: 0 0.35rem;
+  white-space: nowrap;
+}
+.auto-step[data-lit] .auto-note {
+  background: #fffaf0;
+}
+.auto-link {
+  position: absolute;
+  right: calc(-1 * clamp(1.6rem, 3.4vw, 3.2rem) + 0.15rem);
+  top: 42%;
+  width: clamp(1.3rem, 3vw, 2.7rem);
+  stroke: color-mix(in srgb, var(--ink) 30%, transparent);
+  transition: stroke 450ms ease;
+}
+.auto-step[data-lit] .auto-link {
+  stroke: var(--pencil);
+}
+.auto-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 2.4rem;
+}
+.auto-step-btn {
+  min-height: 2.75rem;
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.auto-step-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.auto-count {
+  color: var(--muted);
+  font-size: 1rem;
+}
+.auto-result {
+  margin: 1.5rem 0 0;
+  max-width: 58ch;
+  font-size: 1.12rem;
+  line-height: 1.55;
+}
+@media (max-width: 760px) {
+  .piece-auto {
+    grid-template-areas: none;
+  }
+  .piece-auto > * {
+    grid-area: auto;
+  }
+  .auto-flow {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .auto-step:nth-child(even) {
+    transform: rotate(0.6deg);
+  }
+  .auto-link {
+    right: auto;
+    left: 2rem;
+    top: auto;
+    bottom: -1.85rem;
+    transform: rotate(90deg);
+    width: 1.7rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auto-step,
+  .auto-link {
+    transition: none;
+  }
+}
