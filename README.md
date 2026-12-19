@@ -54,3 +54,11 @@ for canvas scrubbing with immutable cache headers.
   once per session, off with reduced motion), then fades into the hero
   frame. To preview again, clear sessionStorage or open a new tab
   session / private window.
+- 2026-12-19: Work index and automation demo on muse/final.
+- 2026-12-19: Leave-a-doodle wall at contact on muse/final: draw on
+  paper (undo/clear, two pens) or type a note instead; submissions save
+  in the visitor's browser only and the page says so, because no backend
+  is wired yet. app/api/doodle/route.ts validates the same payload and
+  returns accepted-for-moderation with persisted:false — ready to connect
+  to storage + notification automation at launch, at which point the form
+  gains a POST and the message changes.

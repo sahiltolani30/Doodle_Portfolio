@@ -458,7 +458,14 @@ h2 {
 .piece-8 {
   margin-top: clamp(4rem, 10vw, 11rem);
   margin-bottom: clamp(4rem, 9vw, 9rem);
-  grid-template-areas: "work work . context context context" "work work . action action action";
+  grid-template-areas:
+    "work work . context context context"
+    "work work . action action action"
+    "wall wall wall wall wall wall";
+}
+.piece-8 .doodle-wall {
+  grid-area: wall;
+  margin-top: clamp(2.5rem, 6vw, 5rem);
 }
 .piece-8 .work8 {
   grid-area: work;
@@ -940,5 +947,163 @@ html[data-intro="skip"] .doodle-opening {
   .auto-step,
   .auto-link {
     transition: none;
+  }
+}
+
+/* ---------- Leave-a-doodle wall (contact) ---------- */
+.doodle-wall {
+  border-top: 2px solid var(--ink);
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.6rem, 4vw, 4rem);
+  align-items: start;
+}
+.doodle-wall-head {
+  grid-column: 1 / -1;
+  max-width: 62ch;
+}
+.doodle-wall-head h3 {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-display), sans-serif;
+  font-stretch: 78%;
+  font-weight: 610;
+  font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+  line-height: 1.05;
+}
+.doodle-wall-head p {
+  margin: 0;
+  line-height: 1.55;
+}
+.doodle-form {
+  display: grid;
+  gap: 1.1rem;
+}
+.doodle-paper {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  background: #fffaf0;
+  border: 2px solid var(--ink);
+  border-radius: 255px 12px 225px 12px / 12px 225px 12px 255px;
+  cursor: crosshair;
+  touch-action: none;
+}
+.doodle-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+.doodle-pens {
+  display: flex;
+  gap: 0.7rem;
+  margin-right: auto;
+}
+.doodle-pen {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.doodle-pen[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.doodle-pen-dot {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+}
+.doodle-fields {
+  display: grid;
+  gap: 1rem;
+}
+.doodle-fields label {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 1.02rem;
+  font-weight: 590;
+}
+.doodle-optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+.doodle-fields input,
+.doodle-fields textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid var(--ink);
+  background: #fffaf0;
+  color: var(--ink);
+  border-radius: 0;
+  resize: vertical;
+}
+.doodle-submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.4rem;
+}
+.doodle-submit-row .ts-button {
+  border: 0;
+  font-family: inherit;
+}
+.doodle-status {
+  margin: 0;
+  max-width: 46ch;
+  line-height: 1.5;
+}
+.doodle-pins {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 1.1rem;
+}
+.doodle-pin {
+  background: #fffaf0;
+  border: 2px solid var(--ink);
+  padding: 0.9rem 0.9rem 0.7rem;
+  transform: rotate(-1.2deg);
+}
+.doodle-pin:nth-child(even) {
+  transform: rotate(1.1deg) translateY(0.5rem);
+}
+.doodle-pin svg {
+  width: 100%;
+  height: auto;
+}
+.doodle-pin-note {
+  margin: 0;
+  min-height: 5.5rem;
+  font-family: var(--font-hand), cursive;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.doodle-pin figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+@media (max-width: 760px) {
+  .doodle-wall {
+    grid-template-columns: 1fr;
+  }
+  .doodle-pens {
+    margin-right: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doodle-pin {
+    transform: none;
   }
 }
