@@ -24,7 +24,7 @@ const caveat = Caveat({
 });
 
 const description =
-  "Sahil designs websites, directs AI films and builds automations. This page starts as a doodle and ends as a room you can look around.";
+  "Sahil makes AI videos, websites, automations and AI mockups. Drawn by hand, made real.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://github.com/sahiltolani30/Doodle_Portfolio"),
@@ -37,10 +37,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/frames/frame_061.webp",
-        width: 1600,
-        height: 900,
-        alt: "Sahil's studio at night, seen from his chair.",
+        url: "/hero/hero-poster.webp",
+        width: 2048,
+        height: 1152,
+        alt: "Illustrated man and woman holding SA and HIL signs, with two cats.",
       },
     ],
   },
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#07181d",
+  themeColor: "#fae3e2",
 };
 
 const jsonLd = {
@@ -70,14 +70,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${anybody.variable} ${familjen.variable} ${caveat.variable}`}
     >
       <body>
-        {/* Decide before first paint whether the doodle intro may run,
-            so returning / reduced-motion visitors never see it flash. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{if(sessionStorage.getItem('doodle-opening-seen')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.intro='skip'}catch(e){}",
-          }}
-        />
         <a className="skip-link" href="#main">
           Skip to content
         </a>

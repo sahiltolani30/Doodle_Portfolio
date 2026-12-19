@@ -3,27 +3,16 @@ import AutomationDemo from "@/components/AutomationDemo";
 import Compare from "@/components/Compare";
 import DoodleWall from "@/components/DoodleWall";
 import FilmPosters from "@/components/FilmPosters";
-import HeroRoom from "@/components/HeroRoom";
+import HeroGraphic from "@/components/HeroGraphic";
 import Reveal from "@/components/Reveal";
 import WorkIndex from "@/components/WorkIndex";
 
 export default function Home() {
   return (
     <>
-      {/* Opening shot: paper doodle → low-poly room → cinematic room */}
+      {/* Graphic hero: peach paper, orange type, stickers, living loop */}
       <header className="hero-shell" id="top">
-        <nav className="menu" aria-label="Main">
-          <a rel="home" href="#top">
-            Sahil
-          </a>
-          <a href="#work">Work</a>
-          <a href="#films">AI Films</a>
-          <a href="#automation">Automation</a>
-          <a href="#process">How I Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <HeroRoom />
+        <HeroGraphic />
       </header>
 
       <div className="marquee" aria-hidden="true">

@@ -1523,3 +1523,196 @@ footer a {
     transform: none;
   }
 }
+
+/* ---------- Graphic hero: peach paper, orange type, living loop ---------- */
+.ghero {
+  --peach: #fae3e2;
+  --orange: #f95400;
+  position: relative;
+  min-height: 100svh;
+  background: var(--peach);
+  color: #111;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.ghero-loops {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ghero-loop {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 26;
+  stroke-linecap: round;
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: ghero-draw 0.55s ease-out 0.15s forwards;
+}
+.ghero-loop-right {
+  animation-delay: 0.3s;
+}
+@keyframes ghero-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ghero-nav {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem clamp(1rem, 3.5vw, 3rem);
+}
+.ghero-nav-left {
+  display: flex;
+  gap: 0.5rem;
+}
+.ghero-pill {
+  background: #fff;
+  color: #111;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+}
+.ghero-wordmark {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  letter-spacing: 0.02em;
+  color: var(--orange);
+  text-decoration: none;
+  text-align: center;
+}
+.ghero-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+.ghero-hours {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  text-align: right;
+  font-weight: 600;
+}
+.ghero-talk {
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 650;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.ghero-talk span {
+  color: var(--orange);
+}
+
+.ghero-type {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  padding: clamp(0.5rem, 3vh, 2.5rem) 1rem 0;
+}
+.ghero-headline {
+  color: var(--orange);
+  font-weight: 800;
+  font-stretch: 72%;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.ghero-line {
+  display: block;
+  white-space: nowrap;
+}
+.ghero-line-1 {
+  font-size: clamp(2.6rem, 9.2vw, 9.5rem);
+  margin-left: 6vw;
+}
+.ghero-line-2 {
+  font-size: clamp(3.4rem, 12.5vw, 13rem);
+}
+.ghero-sticker {
+  position: absolute;
+  z-index: 6;
+  background: #111;
+  color: #fff;
+  font-weight: 650;
+  font-size: clamp(0.72rem, 1.35vw, 1.05rem);
+  padding: 0.45em 1.1em;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.ghero-sticker-1 {
+  left: 9%;
+  top: 16%;
+  transform: rotate(-7deg);
+}
+.ghero-sticker-2 {
+  left: 42%;
+  top: -4%;
+  transform: rotate(4deg);
+}
+.ghero-sticker-3 {
+  right: 7%;
+  top: 58%;
+  transform: rotate(-5deg);
+}
+
+.ghero-video {
+  position: relative;
+  z-index: 3;
+  width: min(1180px, 96vw);
+  margin: auto auto 0;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 78%;
+  /* Blend the video's peach into the page peach; no visible rectangle. */
+  mix-blend-mode: multiply;
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .ghero-hours {
+    display: none;
+  }
+  .ghero-line-1 {
+    font-size: 11.5vw;
+    margin-left: 0;
+  }
+  .ghero-line-2 {
+    font-size: 15.5vw;
+  }
+  .ghero-sticker-1 {
+    left: 2%;
+    top: 6%;
+  }
+  .ghero-sticker-2 {
+    left: 34%;
+    top: -14%;
+  }
+  .ghero-sticker-3 {
+    right: 2%;
+    top: 72%;
+  }
+  .ghero-video {
+    width: 100vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ghero-loop {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
